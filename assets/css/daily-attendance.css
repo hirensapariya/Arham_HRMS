@@ -1,0 +1,126 @@
+:root {
+  --da-bg: #f4f7fc;
+  --da-card: #ffffff;
+  --da-border: #dbe3f1;
+  --da-title: #172b4d;
+  --da-muted: #5e6c84;
+  --da-primary: #3d74ff;
+  --da-radius: 12px;
+}
+
+.page-wrapper {
+  background: var(--da-bg);
+}
+
+.da-card {
+  background: var(--da-card);
+  border: 1px solid var(--da-border);
+  border-radius: var(--da-radius);
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+}
+
+.filter-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--da-muted);
+  margin-bottom: 0.3rem;
+}
+
+.form-select,
+.form-control,
+.btn {
+  border-radius: 10px;
+}
+
+.action-btn {
+  min-height: 44px;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.table-shell {
+  border: 1px solid var(--da-border);
+  border-radius: var(--da-radius);
+  overflow: auto;
+  background: #fff;
+}
+
+.table thead th {
+  background: #eef3fb;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  white-space: nowrap;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: #334e72;
+  padding: 0.58rem 0.68rem;
+}
+
+.table-compact td {
+  font-size: 0.84rem;
+  padding: 0.5rem 0.68rem;
+  vertical-align: middle;
+}
+
+.attendance-row {
+  transition: background 0.18s ease;
+}
+
+.attendance-row:hover {
+  background: rgba(61, 116, 255, 0.06);
+  cursor: pointer;
+}
+
+.row-late {
+  background: rgba(214, 154, 18, 0.08);
+}
+
+.row-absent {
+  background: rgba(214, 69, 69, 0.08);
+}
+
+.status-badge {
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.32rem 0.6rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.status-present { color: #0f5132; background: #d6f6e8; }
+.status-absent { color: #8e1f2a; background: #ffe0e3; }
+.status-late { color: #664d03; background: #fff1cc; }
+
+.btn-edit {
+  min-height: 32px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  padding: 0.24rem 0.58rem;
+}
+
+.focusable:focus-visible,
+.form-control:focus-visible,
+.form-select:focus-visible,
+.btn:focus-visible,
+.attendance-row:focus-visible,
+.form-check-input:focus-visible {
+  outline: 0;
+  border-color: var(--da-primary) !important;
+  box-shadow: 0 0 0 0.24rem rgba(61, 116, 255, 0.2);
+}
+
+.modal-content {
+  border-radius: 12px;
+  border: 1px solid var(--da-border);
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.18);
+}
+
+@media (max-width: 767.98px) {
+  .action-btn {
+    width: 100%;
+  }
+}

@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Geo Location Management - HRMS</title>
+
+    <!-- Bootstrap 5 + Icons (same pattern as other HRMS pages) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+    <!-- Shared layout styles -->
+    <link rel="stylesheet" href="assets/css/layout.css" />
+    <link rel="stylesheet" href="assets/css/components.css" />
+
+    <!-- Page styles -->
+    <link rel="stylesheet" href="assets/css/geo-location.css" />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+  </head>
+
+  <body>
+    <div class="layout-shell">
+      <aside class="sidebar" id="sidebar">
+        <a href="index.html" class="sidebar-brand text-decoration-none text-reset">
+          <span class="brand-icon"><i class="bi bi-building"></i></span>
+          <span class="brand-text">AHRM Suite</span>
+        </a>
+        <nav class="sidebar-menu" id="ahrmMasterNav" aria-label="Primary navigation"></nav>
+      </aside>
+
+      <main class="layout-main">
+        <header class="topbar">
+          <nav class="navbar navbar-expand px-3">
+            <button class="btn btn-outline-secondary me-2" id="sidebarToggle" type="button" aria-label="Toggle sidebar">
+              <i class="bi bi-list"></i>
+            </button>
+            <div class="ms-auto d-flex align-items-center gap-2">
+              <button class="btn btn-outline-secondary" id="themeToggle" type="button" aria-label="Toggle theme">
+                <i class="bi bi-moon-stars"></i>
+              </button>
+            </div>
+          </nav>
+        </header>
+
+        <section class="page-wrapper">
+          <div class="page-header mb-3">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+              <div>
+                <h1 class="h4 mb-1">Geo Location Management</h1>
+                <p class="mb-0 text-secondary">Define punch-in/out zones (latitude/longitude + radius).</p>
+              </div>
+              <button
+                type="button"
+                id="addLocationBtn"
+                class="btn btn-primary btn-mobile-full"
+                data-bs-toggle="modal"
+                data-bs-target="#geoLocationModal"
+              >
+                <i class="bi bi-plus-circle me-1"></i>Add Location
+              </button>
+            </div>
+          </div>
+
+          <section class="gl-card p-3 p-lg-4 mb-3 table-shell">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+              <div>
+                <h2 class="h6 mb-1">Location List</h2>
+                <div class="small text-secondary">Define punch-in/out zones (latitude/longitude + radius).</div>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="table align-middle mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th scope="col">Location Code</th>
+                    <th scope="col">Location Name / Address</th>
+                    <th scope="col">Latitude</th>
+                    <th scope="col">Longitude</th>
+                    <th scope="col">Radius (m)</th>
+                    <th scope="col">Status</th>
+                    <th scope="col" class="text-end">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="locationTbody">
+                  <!-- populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <!-- Modal: Add / Edit Geo Location -->
+    <div class="modal fade" id="geoLocationModal" tabindex="-1" aria-labelledby="geoLocationModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-lg modal-fullscreen-sm-down">
+        <div class="modal-content">
+          <form id="geoLocationForm" novalidate>
+            <div class="modal-header">
+              <div>
+                <h2 class="h6 mb-0" id="geoLocationModalLabel">Add Geo Location</h2>
+                <div class="small text-secondary">Select coordinates on the map and configure radius.</div>
+              </div>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+              <div class="row g-3">
+                <div class="col-12">
+                  <div class="card gl-card p-3">
+                    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2">
+                      <h3 class="h6 mb-0">Basic Information</h3>
+                      <div class="d-flex align-items-center gap-3">
+                        <div class="form-check form-switch m-0">
+                          <input class="form-check-input" type="checkbox" role="switch" id="statusActive" checked />
+                          <label class="form-check-label" for="statusActive" id="statusLabel">Active</label>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="row g-3 mt-1">
+                      <div class="col-md-6">
+                        <div class="form-floating">
+                          <input
+                            type="text"
+                            class="form-control"
+                            id="geoCode"
+                            name="geoCode"
+                            placeholder="e.g. ZONE-101"
+                            required
+                          />
+                          <label for="geoCode">Geo Location Code</label>
+                          <div class="invalid-feedback">Geo Location Code is required.</div>
+                        </div>
+                      </div>
+                      <div class="col-md-6">
+                        <div class="form-floating">
+                          <input
+                            type="text"
+                            class="form-control"
+                            id="geoName"
+                            name="geoName"
+                            placeholder="e.g. Main Office / Company Address"
+                            required
+                          />
+                          <label for="geoName">Location Name / Address</label>
+                          <div class="invalid-feedback">Location Name / Address is required.</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="mt-3 d-none" id="editHint">
+                      <span class="badge text-bg-primary">Editing existing location</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-12">
+                  <div class="card gl-card p-3">
+                    <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                      <h3 class="h6 mb-0">Map Selection</h3>
+                      <div class="d-flex flex-wrap align-items-center gap-2">
+                        <button type="button" id="useCurrentLocationBtn" class="btn btn-outline-primary btn-sm focusable">
+                          <i class="bi bi-crosshair"></i> Use Current Location
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="row g-3">
+                      <div class="col-12">
+                        <div class="gl-map-shell" id="mapShell" tabindex="0" role="application" aria-label="Map picker. Click to select coordinates.">
+                          <div class="position-absolute top-0 start-0 p-2">
+                            <div class="badge bg-primary bg-opacity-10 text-primary-emphasis">
+                              Click anywhere to place marker
+                            </div>
+                          </div>
+                          <div class="gl-marker" id="mapMarker" style="left: 50%; top: 50%; opacity: 0;"></div>
+                          <div class="gl-circle" id="mapRadiusCircle" style="left: 50%; top: 50%; width: 0px; height: 0px; opacity: 0;"></div>
+                        </div>
+                        <div class="mt-2 d-flex flex-wrap align-items-center justify-content-between gap-2">
+                          <div class="radius-dim">
+                            Tip: Use <kbd>Tab</kbd> to focus the map, then <kbd>Arrow Keys</kbd> to nudge marker.
+                          </div>
+                          <div class="small text-secondary">
+                            Selected: <span id="selectedCoordText">--</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="col-lg-4">
+                        <label class="filter-label" for="mapSearch">Search Location</label>
+                        <div class="form-floating">
+                          <input type="text" class="form-control" id="mapSearch" placeholder="Search address / place name" />
+                          <label for="mapSearch">Search address / place</label>
+                        </div>
+                        <div class="small text-secondary mt-2">Powered by OpenStreetMap search (free).</div>
+                      </div>
+
+                      <div class="col-lg-8">
+                        <div class="row g-3">
+                          <div class="col-6 col-md-6">
+                            <div class="form-floating">
+                              <input
+                                type="number"
+                                step="0.000001"
+                                class="form-control"
+                                id="latitude"
+                                name="latitude"
+                                placeholder="Latitude"
+                                required
+                              />
+                              <label for="latitude">Latitude</label>
+                              <div class="invalid-feedback">Latitude is required.</div>
+                            </div>
+                          </div>
+                          <div class="col-6 col-md-6">
+                            <div class="form-floating">
+                              <input
+                                type="number"
+                                step="0.000001"
+                                class="form-control"
+                                id="longitude"
+                                name="longitude"
+                                placeholder="Longitude"
+                                required
+                              />
+                              <label for="longitude">Longitude</label>
+                              <div class="invalid-feedback">Longitude is required.</div>
+                            </div>
+                          </div>
+
+                          <div class="col-12">
+                            <label class="filter-label" for="radiusMeters">Radius (in meters)</label>
+                            <div class="d-flex flex-column flex-sm-row gap-2 align-items-stretch align-items-sm-center">
+                              <div class="form-floating flex-grow-1">
+                                <input
+                                  type="number"
+                                  step="1"
+                                  min="1"
+                                  class="form-control"
+                                  id="radiusMeters"
+                                  name="radiusMeters"
+                                  placeholder="e.g. 150"
+                                  required
+                                />
+                                <label for="radiusMeters">Radius (meters)</label>
+                                <div class="invalid-feedback">Radius is required.</div>
+                              </div>
+                              <div class="quick-radius d-flex gap-2 flex-wrap">
+                                <button type="button" class="btn btn-outline-primary btn-sm focusable" data-radius="100">100m</button>
+                                <button type="button" class="btn btn-outline-primary btn-sm focusable" data-radius="150">150m</button>
+                                <button type="button" class="btn btn-outline-primary btn-sm focusable" data-radius="200">200m</button>
+                              </div>
+                            </div>
+                            <div class="small text-secondary mt-2">A circle will be drawn on the map to visualize the punch radius.</div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="col-12">
+                        <div class="alert alert-primary rounded-3 mb-0" role="status">
+                          <div class="fw-semibold mb-1">Keyboard & accessibility</div>
+                          <div class="small">
+                            <span class="me-2">Press <kbd>Enter</kbd> to submit.</span>
+                            <span>Press <kbd>Esc</kbd> to close the modal.</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="modal-footer d-flex flex-column flex-sm-row gap-2 justify-content-between">
+              <button type="button" class="btn btn-outline-secondary focusable" data-bs-dismiss="modal">
+                Cancel
+              </button>
+              <button type="submit" class="btn btn-primary focusable" id="geoSaveBtn">
+                <i class="bi bi-save"></i> Save Location
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="assets/js/master-nav.js"></script>
+    <script src="assets/js/master-layout.js"></script>
+
+    <script>
+      (function () {
+        var locationTbody = document.getElementById("locationTbody");
+        var addLocationBtn = document.getElementById("addLocationBtn");
+        var geoLocationForm = document.getElementById("geoLocationForm");
+        var geoLocationModalEl = document.getElementById("geoLocationModal");
+        var geoLocationModalLabel = document.getElementById("geoLocationModalLabel");
+        var editHint = document.getElementById("editHint");
+
+        var geoCode = document.getElementById("geoCode");
+        var geoName = document.getElementById("geoName");
+
+        var latitude = document.getElementById("latitude");
+        var longitude = document.getElementById("longitude");
+        var radiusMeters = document.getElementById("radiusMeters");
+        var statusActive = document.getElementById("statusActive");
+        var statusLabel = document.getElementById("statusLabel");
+
+        var mapShell = document.getElementById("mapShell");
+        var mapMarker = document.getElementById("mapMarker");
+        var mapRadiusCircle = document.getElementById("mapRadiusCircle");
+        var selectedCoordText = document.getElementById("selectedCoordText");
+
+        var useCurrentLocationBtn = document.getElementById("useCurrentLocationBtn");
+        var mapSearch = document.getElementById("mapSearch");
+
+        var geoLocationModal = new bootstrap.Modal(geoLocationModalEl);
+
+        // Mock geo data for UI demo.
+        var locations = [
+          {
+            id: "loc-1",
+            code: "ZONE-101",
+            name: "Main Office / Head Branch",
+            lat: 12.9719,
+            lng: 77.6413,
+            radius: 150,
+            active: true
+          },
+          {
+            id: "loc-2",
+            code: "ZONE-202",
+            name: "Warehouse / Industrial Area",
+            lat: 12.9342,
+            lng: 77.6101,
+            radius: 200,
+            active: true
+          },
+          {
+            id: "loc-3",
+            code: "ZONE-303",
+            name: "Remote Office / Partner Site",
+            lat: 12.9020,
+            lng: 77.5805,
+            radius: 100,
+            active: false
+          }
+        ];
+
+        var editLocationId = null;
+
+        // Map bounds used by placeholder projection fallback.
+        var mapBounds = {
+          minLat: 12.85,
+          maxLat: 12.99,
+          minLng: 77.50,
+          maxLng: 77.70
+        };
+
+        // Free map integration: Leaflet + OpenStreetMap
+        var leafletMap = null;
+        var leafletMarker = null;
+        var leafletCircle = null;
+        var usingLeafletMap = false;
+        var searchDebounceTimer = null;
+
+        // Visual scaling for radius circle on placeholder map.
+        var metersPerPx = 10;
+
+        function formatNumber(x) {
+          if (x === null || x === undefined || x === "") return "";
+          return String(Number(x));
+        }
+
+        function toBadgeClass(isActive) {
+          return isActive ? "status-active" : "status-inactive";
+        }
+
+        function renderLocations() {
+          locationTbody.innerHTML = "";
+          locations.forEach(function (loc) {
+            var tr = document.createElement("tr");
+            tr.className = "location-row";
+            tr.dataset.id = loc.id;
+
+            var statusText = loc.active ? "Active" : "Inactive";
+            var statusClass = toBadgeClass(loc.active);
+
+            tr.innerHTML =
+              "<td>" +
+              loc.code +
+              "</td>" +
+              "<td class='text-wrap'>" +
+              loc.name +
+              "</td>" +
+              "<td>" +
+              (loc.lat ?? "--") +
+              "</td>" +
+              "<td>" +
+              (loc.lng ?? "--") +
+              "</td>" +
+              "<td>" +
+              (loc.radius ?? "--") +
+              "</td>" +
+              "<td>" +
+              "<span class='status-badge " +
+              statusClass +
+              "'>" +
+              statusText +
+              "</span>" +
+              "</td>" +
+              "<td class='text-end'>" +
+              "<button type='button' class='btn btn-sm btn-outline-primary focusable' data-action='edit' data-id='" +
+              loc.id +
+              "'>Edit</button>" +
+              "</td>";
+
+            locationTbody.appendChild(tr);
+          });
+        }
+
+        function setSelectedMarker(lat, lng, show) {
+          if (lat === null || lat === undefined || lng === null || lng === undefined || show === false) {
+            mapMarker.style.opacity = "0";
+            mapRadiusCircle.style.opacity = "0";
+            return;
+          }
+
+          // Reverse projection to pixel position inside map shell.
+          var x = (lng - mapBounds.minLng) / (mapBounds.maxLng - mapBounds.minLng);
+          var y = (mapBounds.maxLat - lat) / (mapBounds.maxLat - mapBounds.minLat);
+
+          var pxX = Math.max(0, Math.min(1, x)) * mapShell.clientWidth;
+          var pxY = Math.max(0, Math.min(1, y)) * mapShell.clientHeight;
+
+          mapMarker.style.left = pxX + "px";
+          mapMarker.style.top = pxY + "px";
+          mapMarker.style.opacity = "1";
+
+          // Radius circle
+          var radiusM = Number(radiusMeters.value || 0);
+          var radiusPx = Math.max(0, radiusM / metersPerPx);
+
+          mapRadiusCircle.style.left = pxX + "px";
+          mapRadiusCircle.style.top = pxY + "px";
+          mapRadiusCircle.style.width = radiusPx * 2 + "px";
+          mapRadiusCircle.style.height = radiusPx * 2 + "px";
+          mapRadiusCircle.style.opacity = radiusM > 0 ? "1" : "0";
+        }
+
+        function setLeafletMarker(lat, lng) {
+          if (!leafletMap || !window.L) return;
+          var latLng = [lat, lng];
+
+          if (!leafletMarker) {
+            leafletMarker = L.marker(latLng, { draggable: true }).addTo(leafletMap);
+            leafletMarker.on("dragend", function (event) {
+              var current = event.target.getLatLng();
+              syncCoordinatesToInputs(current.lat, current.lng);
+            });
+          } else {
+            leafletMarker.setLatLng(latLng);
+          }
+
+          var radiusValue = Number(radiusMeters.value || 0);
+          if (!leafletCircle) {
+            leafletCircle = L.circle(latLng, {
+              radius: Math.max(0, radiusValue),
+              color: "#3d74ff",
+              weight: 2,
+              fillColor: "#3d74ff",
+              fillOpacity: 0.14
+            }).addTo(leafletMap);
+          } else {
+            leafletCircle.setLatLng(latLng);
+            leafletCircle.setRadius(Math.max(0, radiusValue));
+          }
+
+          leafletMap.panTo(latLng);
+        }
+
+        function initLeafletMap() {
+          if (!window.L || leafletMap) return;
+
+          var startLat = Number(latitude.value) || 12.9719;
+          var startLng = Number(longitude.value) || 77.6413;
+
+          leafletMap = L.map(mapShell, {
+            center: [startLat, startLng],
+            zoom: 14,
+            zoomControl: true
+          });
+
+          L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+            maxZoom: 19,
+            attribution: "&copy; OpenStreetMap contributors"
+          }).addTo(leafletMap);
+
+          usingLeafletMap = true;
+          mapShell.classList.add("map-live");
+
+          leafletMap.on("click", function (event) {
+            syncCoordinatesToInputs(event.latlng.lat, event.latlng.lng);
+          });
+
+          setLeafletMarker(startLat, startLng);
+
+          // Ensure proper rendering after modal animation.
+          setTimeout(function () {
+            leafletMap.invalidateSize();
+          }, 150);
+        }
+
+        function activateMapPicker() {
+          if (window.L) {
+            initLeafletMap();
+          } else {
+            usingLeafletMap = false;
+            // Fallback remains placeholder map if Leaflet CDN fails.
+          }
+        }
+
+        function getLatLngFromMapEvent(evt) {
+          var rect = mapShell.getBoundingClientRect();
+          var x = (evt.clientX - rect.left) / rect.width; // 0..1
+          var y = (evt.clientY - rect.top) / rect.height; // 0..1
+
+          // Forward projection for placeholder map.
+          var lng = mapBounds.minLng + x * (mapBounds.maxLng - mapBounds.minLng);
+          var lat = mapBounds.maxLat - y * (mapBounds.maxLat - mapBounds.minLat);
+          return { lat: lat, lng: lng };
+        }
+
+        function syncCoordinatesToInputs(lat, lng) {
+          latitude.value = (Math.round(lat * 1000000) / 1000000).toFixed(6);
+          longitude.value = (Math.round(lng * 1000000) / 1000000).toFixed(6);
+          selectedCoordText.textContent = latitude.value + ", " + longitude.value;
+          if (usingLeafletMap) {
+            setLeafletMarker(Number(latitude.value), Number(longitude.value));
+          } else {
+            setSelectedMarker(Number(latitude.value), Number(longitude.value), true);
+          }
+        }
+
+        function clearModal() {
+          editLocationId = null;
+          editHint.classList.add("d-none");
+          geoLocationModalLabel.textContent = "Add Geo Location";
+
+          geoCode.value = "";
+          geoName.value = "";
+          latitude.value = "";
+          longitude.value = "";
+          radiusMeters.value = "150";
+
+          statusActive.checked = true;
+          statusLabel.textContent = "Active";
+
+          selectedCoordText.textContent = "--";
+          mapMarker.style.opacity = "0";
+          mapRadiusCircle.style.opacity = "0";
+          if (leafletMarker && leafletMap) {
+            leafletMap.removeLayer(leafletMarker);
+          }
+          if (leafletCircle && leafletMap) {
+            leafletMap.removeLayer(leafletCircle);
+          }
+          leafletMarker = null;
+          leafletCircle = null;
+        }
+
+        function openEditModal(loc) {
+          editLocationId = loc.id;
+          editHint.classList.remove("d-none");
+          geoLocationModalLabel.textContent = "Edit Geo Location";
+
+          geoCode.value = loc.code;
+          geoName.value = loc.name;
+          latitude.value = (Math.round(loc.lat * 1000000) / 1000000).toFixed(6);
+          longitude.value = (Math.round(loc.lng * 1000000) / 1000000).toFixed(6);
+          radiusMeters.value = String(loc.radius || 150);
+
+          statusActive.checked = !!loc.active;
+          statusLabel.textContent = loc.active ? "Active" : "Inactive";
+
+          selectedCoordText.textContent = latitude.value + ", " + longitude.value;
+          if (usingLeafletMap) {
+            setLeafletMarker(Number(latitude.value), Number(longitude.value));
+          } else {
+            setSelectedMarker(Number(latitude.value), Number(longitude.value), true);
+          }
+
+          geoLocationModal.show();
+        }
+
+        // Add button should prepare a fresh form.
+        addLocationBtn.addEventListener("click", function () {
+          clearModal();
+          geoLocationModal.show();
+        });
+
+        // Keep status label in sync with toggle.
+        statusActive.addEventListener("change", function () {
+          statusLabel.textContent = statusActive.checked ? "Active" : "Inactive";
+        });
+
+        // Radius quick buttons.
+        document.querySelectorAll("[data-radius]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            radiusMeters.value = btn.getAttribute("data-radius");
+            if (latitude.value && longitude.value) {
+              setSelectedMarker(Number(latitude.value), Number(longitude.value), true);
+            }
+          });
+        });
+
+        // Submit on Enter: native form submit will happen; JS validation runs on submit.
+        geoLocationForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+
+          var form = geoLocationForm;
+          if (!form.checkValidity()) {
+            form.classList.add("was-validated");
+            return;
+          }
+
+          var payload = {
+            code: geoCode.value.trim(),
+            name: geoName.value.trim(),
+            lat: Number(latitude.value),
+            lng: Number(longitude.value),
+            radius: Number(radiusMeters.value),
+            active: statusActive.checked
+          };
+
+          if (editLocationId) {
+            // Update existing
+            locations = locations.map(function (loc) {
+              if (loc.id !== editLocationId) return loc;
+              return Object.assign({}, loc, payload);
+            });
+          } else {
+            // Add new
+            payload.id = "loc-" + Math.random().toString(16).slice(2);
+            locations.unshift(payload);
+          }
+
+          renderLocations();
+          form.classList.remove("was-validated");
+
+          geoLocationModal.hide();
+        });
+
+        // Placeholder map click selection.
+        mapShell.addEventListener("click", function (evt) {
+          if (usingLeafletMap) return;
+          var coords = getLatLngFromMapEvent(evt);
+          syncCoordinatesToInputs(coords.lat, coords.lng);
+        });
+
+        // Map keyboard nudge (placeholder behavior).
+        function nudgeMarker(dx, dy) {
+          if (!latitude.value || !longitude.value) return;
+          var lat = Number(latitude.value);
+          var lng = Number(longitude.value);
+
+          // Convert to small deltas relative to bounds span (rough placeholder).
+          var latSpan = mapBounds.maxLat - mapBounds.minLat;
+          var lngSpan = mapBounds.maxLng - mapBounds.minLng;
+          var stepLat = latSpan * 0.01; // 1% of span
+          var stepLng = lngSpan * 0.01;
+
+          var nextLat = lat + dy * stepLat;
+          var nextLng = lng + dx * stepLng;
+          syncCoordinatesToInputs(nextLat, nextLng);
+        }
+
+        mapShell.addEventListener("keydown", function (evt) {
+          if (usingLeafletMap) return;
+          if (evt.key === "ArrowUp") {
+            evt.preventDefault();
+            nudgeMarker(0, -1);
+          } else if (evt.key === "ArrowDown") {
+            evt.preventDefault();
+            nudgeMarker(0, 1);
+          } else if (evt.key === "ArrowLeft") {
+            evt.preventDefault();
+            nudgeMarker(-1, 0);
+          } else if (evt.key === "ArrowRight") {
+            evt.preventDefault();
+            nudgeMarker(1, 0);
+          }
+        });
+
+        // Radius updates circle when user edits latitude/longitude or radius directly.
+        [latitude, longitude, radiusMeters].forEach(function (el) {
+          el.addEventListener("input", function () {
+            var latVal = Number(latitude.value);
+            var lngVal = Number(longitude.value);
+            if (Number.isFinite(latVal) && Number.isFinite(lngVal)) {
+              selectedCoordText.textContent = formatNumber(latitude.value) + ", " + formatNumber(longitude.value);
+              if (usingLeafletMap) {
+                setLeafletMarker(latVal, lngVal);
+              } else {
+                setSelectedMarker(latVal, lngVal, true);
+              }
+            }
+          });
+        });
+
+        // "Use Current Location" with graceful fallback.
+        useCurrentLocationBtn.addEventListener("click", function () {
+          if (!navigator.geolocation) {
+            alert("Geolocation is not supported in this browser.");
+            return;
+          }
+
+          useCurrentLocationBtn.disabled = true;
+          useCurrentLocationBtn.classList.add("disabled");
+
+          navigator.geolocation.getCurrentPosition(
+            function (pos) {
+              useCurrentLocationBtn.disabled = false;
+              useCurrentLocationBtn.classList.remove("disabled");
+
+              var lat = pos.coords.latitude;
+              var lng = pos.coords.longitude;
+              syncCoordinatesToInputs(lat, lng);
+            },
+            function () {
+              useCurrentLocationBtn.disabled = false;
+              useCurrentLocationBtn.classList.remove("disabled");
+              alert("Could not fetch current location. Please select coordinates on the map.");
+            },
+            { enableHighAccuracy: false, timeout: 8000, maximumAge: 60000 }
+          );
+        });
+
+        // Free search with OpenStreetMap Nominatim
+        function searchPlace(query) {
+          var q = (query || "").trim();
+          if (!q) return;
+
+          fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&q=" + encodeURIComponent(q), {
+            headers: {
+              Accept: "application/json"
+            }
+          })
+            .then(function (res) {
+              if (!res.ok) throw new Error("Search failed");
+              return res.json();
+            })
+            .then(function (data) {
+              if (!data || !data.length) {
+                alert("Location not found. Try a different search.");
+                return;
+              }
+              var item = data[0];
+              syncCoordinatesToInputs(Number(item.lat), Number(item.lon));
+            })
+            .catch(function () {
+              alert("Could not search location right now. Please click on map.");
+            });
+        }
+
+        mapSearch.addEventListener("keydown", function (evt) {
+          if (evt.key === "Enter") {
+            evt.preventDefault();
+            searchPlace(mapSearch.value);
+          }
+        });
+
+        mapSearch.addEventListener("input", function () {
+          if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
+          searchDebounceTimer = setTimeout(function () {
+            var value = (mapSearch.value || "").trim();
+            if (value.length >= 4) {
+              searchPlace(value);
+            }
+          }, 750);
+        });
+
+        // Edit button per row.
+        locationTbody.addEventListener("click", function (evt) {
+          var btn = evt.target.closest("button[data-action='edit']");
+          if (!btn) return;
+          var id = btn.getAttribute("data-id");
+          var loc = locations.find(function (l) {
+            return l.id === id;
+          });
+          if (!loc) return;
+          openEditModal(loc);
+        });
+
+        // Close modal: reset was-validated state.
+        geoLocationModalEl.addEventListener("hidden.bs.modal", function () {
+          geoLocationForm.classList.remove("was-validated");
+        });
+
+        // Initial render.
+        renderLocations();
+
+        // Focus the first field when modal opens via keyboard (improves accessibility).
+        geoLocationModalEl.addEventListener("shown.bs.modal", function () {
+          activateMapPicker();
+          geoCode.focus();
+        });
+      })();
+    </script>
+  </body>
+</html>
+

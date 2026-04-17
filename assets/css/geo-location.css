@@ -1,0 +1,146 @@
+:root {
+  --gl-bg: #f4f7fc;
+  --gl-card: #ffffff;
+  --gl-border: #dbe3f1;
+  --gl-title: #172b4d;
+  --gl-muted: #5e6c84;
+  --gl-primary: #3d74ff;
+  --gl-radius: 12px;
+}
+
+.page-wrapper {
+  background: var(--gl-bg);
+}
+
+.gl-card {
+  background: var(--gl-card);
+  border: 1px solid var(--gl-border);
+  border-radius: var(--gl-radius);
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+}
+
+.filter-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--gl-muted);
+  margin-bottom: 0.3rem;
+}
+
+.table-shell {
+  border-radius: var(--gl-radius);
+}
+
+.table thead th {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.location-row {
+  cursor: pointer;
+  transition: background 0.18s ease;
+}
+
+.location-row:hover {
+  background: rgba(61, 116, 255, 0.06);
+}
+
+.location-row.row-selected {
+  background: rgba(61, 116, 255, 0.12);
+}
+
+.status-badge {
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.3rem 0.62rem;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.status-active { background: #d6f6e8; color: #0f5132; }
+.status-inactive { background: #e9ecef; color: #495057; }
+
+.gl-map-shell {
+  border: 1px solid var(--gl-border);
+  border-radius: 12px;
+  background:
+    linear-gradient(0deg, rgba(15, 87, 255, 0.06), rgba(15, 87, 255, 0.02)),
+    repeating-linear-gradient(90deg, rgba(61, 116, 255, 0.08) 0 1px, transparent 1px 24px),
+    repeating-linear-gradient(0deg, rgba(61, 116, 255, 0.08) 0 1px, transparent 1px 24px),
+    #ffffff;
+  height: 340px;
+  position: relative;
+  overflow: hidden;
+  outline: none;
+}
+
+.gl-map-shell:focus-visible {
+  box-shadow: 0 0 0 0.24rem rgba(61, 116, 255, 0.2);
+}
+
+.gl-map-shell.map-live {
+  background: #eef3ff;
+}
+
+.gl-map-shell.map-live .leaflet-container {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+}
+
+.gl-map-shell.map-live .gl-marker,
+.gl-map-shell.map-live .gl-circle {
+  display: none;
+}
+
+.focusable:focus-visible,
+.form-control:focus-visible,
+.form-select:focus-visible,
+.btn:focus-visible,
+.form-check-input:focus-visible {
+  outline: 0;
+  border-color: #3d74ff !important;
+  box-shadow: 0 0 0 0.24rem rgba(61, 116, 255, 0.2);
+}
+
+.gl-marker {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--gl-primary);
+  position: absolute;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 10px 24px rgba(61, 116, 255, 0.28);
+}
+
+.gl-circle {
+  position: absolute;
+  border: 2px solid rgba(61, 116, 255, 0.55);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(61, 116, 255, 0.08);
+  pointer-events: none;
+}
+
+.quick-radius .btn {
+  min-height: 40px;
+  font-weight: 700;
+}
+
+.radius-dim {
+  font-size: 0.86rem;
+  color: var(--gl-muted);
+}
+
+.modal-content {
+  border-radius: 12px;
+  border: 1px solid var(--gl-border);
+}
+
+@media (max-width: 767.98px) {
+  .gl-map-shell { height: 280px; }
+}
+

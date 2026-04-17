@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monthly Attendance - AHRM Suite</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/layout.css" rel="stylesheet">
+  <link href="assets/css/monthly-attendance.css" rel="stylesheet">
+</head>
+<body>
+  <div class="layout-shell">
+    <aside class="sidebar" id="sidebar">
+      <a href="index.html" class="sidebar-brand text-decoration-none text-reset">
+        <span class="brand-icon"><i class="bi bi-building"></i></span>
+        <span class="brand-text">AHRM Suite</span>
+      </a>
+      <nav class="sidebar-menu" id="ahrmMasterNav" aria-label="Primary navigation"></nav>
+    </aside>
+
+    <main class="layout-main">
+      <header class="topbar">
+        <nav class="navbar navbar-expand px-3">
+          <button class="btn btn-outline-secondary me-2" id="sidebarToggle" type="button" aria-label="Toggle sidebar"><i class="bi bi-list"></i></button>
+          <div class="input-group search-box d-none d-md-flex">
+            <span class="input-group-text bg-body border-end-0"><i class="bi bi-search"></i></span>
+            <input type="search" class="form-control border-start-0" placeholder="Search monthly records...">
+          </div>
+          <div class="ms-auto d-flex align-items-center gap-2">
+            <button class="btn btn-outline-secondary" id="themeToggle" type="button" aria-label="Toggle theme"><i class="bi bi-moon-stars"></i></button>
+          </div>
+        </nav>
+      </header>
+
+      <section class="page-wrapper">
+        <div class="page-header mb-3">
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div>
+              <h1 class="h4 mb-1">Monthly Attendance</h1>
+              <p class="mb-0 text-secondary">Review and manage full-month attendance grid for all employees.</p>
+            </div>
+            <button type="button" class="btn btn-primary"><i class="bi bi-arrow-clockwise me-1"></i>Refresh</button>
+          </div>
+        </div>
+
+        <section class="ma-card p-3 mb-3" aria-labelledby="filterTitle">
+          <h2 class="h6 mb-3" id="filterTitle">Month & Filters</h2>
+          <form id="monthFilterForm">
+            <div class="row g-2 align-items-end">
+              <div class="col-12 col-md-6 col-lg-2">
+                <label class="filter-label" for="monthPicker">Month</label>
+                <select id="monthPicker" class="form-select focusable">
+                  <option value="0">January</option><option value="1">February</option><option value="2">March</option><option value="3">April</option>
+                  <option value="4">May</option><option value="5">June</option><option value="6">July</option><option value="7">August</option>
+                  <option value="8">September</option><option value="9">October</option><option value="10">November</option><option value="11">December</option>
+                </select>
+              </div>
+              <div class="col-12 col-md-6 col-lg-2">
+                <label class="filter-label" for="yearPicker">Year</label>
+                <select id="yearPicker" class="form-select focusable">
+                  <option>2024</option><option selected>2025</option><option>2026</option>
+                </select>
+              </div>
+              <div class="col-12 col-md-6 col-lg-3">
+                <label class="filter-label" for="companyFilter">Company</label>
+                <select id="companyFilter" class="form-select focusable"><option value="">All Companies</option><option>AHRM Technologies</option><option>AHRM Services</option></select>
+              </div>
+              <div class="col-12 col-md-6 col-lg-2">
+                <label class="filter-label" for="branchFilter">Branch</label>
+                <select id="branchFilter" class="form-select focusable"><option value="">All Branches</option><option>Head Office</option><option>Pune Branch</option><option>Mumbai Branch</option></select>
+              </div>
+              <div class="col-12 col-md-6 col-lg-3">
+                <label class="filter-label" for="departmentFilter">Department</label>
+                <select id="departmentFilter" class="form-select focusable"><option value="">All Departments</option><option>HR Operations</option><option>Payroll</option><option>Engineering</option><option>Admin</option></select>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <section class="ma-card p-3 mb-3" aria-labelledby="actionTitle">
+          <h2 class="h6 mb-2" id="actionTitle">Actions</h2>
+          <div class="d-flex flex-wrap align-items-center justify-content-center gap-2">
+            <button class="btn btn-secondary ma-action-btn focusable" id="exportAttendanceBtn" type="button">
+              <i class="bi bi-download"></i> Export
+            </button>
+            <button class="btn btn-warning ma-action-btn focusable" id="bulkUpdateBtn" type="button">
+              <i class="bi bi-pencil-square"></i> Bulk Update
+            </button>
+            <button class="btn btn-success ma-action-btn focusable" id="generatePayrollBtn" type="button">
+              <i class="bi bi-cash-coin"></i> Payroll
+            </button>
+          </div>
+          <div class="d-flex flex-wrap align-items-center gap-3 mt-3">
+            <span class="small text-secondary">Legend:</span>
+            <span class="small"><span class="legend-dot status-p"></span> P</span>
+            <span class="small"><span class="legend-dot status-a"></span> A</span>
+            <span class="small"><span class="legend-dot status-l"></span> L</span>
+            <span class="small"><span class="legend-dot status-h"></span> H</span>
+            <span class="small"><span class="legend-dot status-w"></span> W</span>
+          </div>
+        </section>
+
+        <section class="ma-card p-3" aria-labelledby="gridTitle">
+          <h2 class="h6 mb-3" id="gridTitle">Attendance Grid</h2>
+          <div class="grid-shell">
+            <table class="monthly-grid" id="monthlyGridTable">
+              <thead id="gridHead"></thead>
+              <tbody id="gridBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <div class="modal fade" id="bulkUpdateModal" tabindex="-1" aria-labelledby="bulkUpdateModalLabel" aria-hidden="true">
+          <div class="modal-dialog modal-md modal-dialog-scrollable modal-fullscreen-sm-down">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h2 class="modal-title h6 mb-0" id="bulkUpdateModalLabel">Bulk Update</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+              <div class="modal-body">
+                <form id="bulkUpdateForm">
+                  <div class="mb-3">
+                    <label class="filter-label" for="bulkDay">Day</label>
+                    <select id="bulkDay" class="form-select">
+                      <!-- populated by JS -->
+                    </select>
+                  </div>
+                  <div class="mb-3">
+                    <label class="filter-label" for="bulkStatus">Status</label>
+                    <select id="bulkStatus" class="form-select">
+                      <option value="P">P - Present</option>
+                      <option value="A">A - Absent</option>
+                      <option value="L">L - Leave</option>
+                      <option value="H">H - Holiday</option>
+                      <option value="W">W - Week Off</option>
+                    </select>
+                  </div>
+                  <div class="mb-2">
+                    <label class="filter-label" for="bulkRemarks">Remarks</label>
+                    <input id="bulkRemarks" class="form-control" placeholder="Optional note (stored locally)">
+                  </div>
+                  <div class="d-flex justify-content-end gap-2 mt-3">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Apply to Day</button>
+                  </div>
+                  <p class="small text-secondary mt-3 mb-0">
+                    Applies to all visible employees in the grid for the selected day.
+                  </p>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal fade" id="generatePayrollModal" tabindex="-1" aria-labelledby="generatePayrollModalLabel" aria-hidden="true">
+          <div class="modal-dialog modal-md modal-dialog-scrollable modal-fullscreen-sm-down">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h2 class="modal-title h6 mb-0" id="generatePayrollModalLabel">Generate Payroll</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+              <div class="modal-body">
+                <div class="alert alert-info mb-0" role="alert">
+                  This will start payroll generation for the selected month using attendance summaries.
+                  (Backend integration pending.)
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal fade" id="editDayModal" tabindex="-1" aria-labelledby="editDayModalLabel" aria-hidden="true">
+          <div class="modal-dialog modal-sm modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h2 class="modal-title h6 mb-0" id="editDayModalLabel">Edit Attendance Day</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+              <div class="modal-body">
+                <form id="editDayForm">
+                  <div class="mb-2">
+                    <label class="filter-label" for="editStatus">Status</label>
+                    <select id="editStatus" class="form-select">
+                      <option value="P">P - Present</option>
+                      <option value="A">A - Absent</option>
+                      <option value="L">L - Leave</option>
+                      <option value="H">H - Holiday</option>
+                      <option value="W">W - Week Off</option>
+                    </select>
+                  </div>
+                  <div class="mb-2">
+                    <label class="filter-label" for="editRemarks">Remarks</label>
+                    <input id="editRemarks" class="form-control" placeholder="Optional remarks">
+                  </div>
+                  <div class="d-flex justify-content-end gap-2 mt-3">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer py-3 px-4"><small class="text-secondary">&copy; 2026 AHRM Suite. All rights reserved.</small></footer>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/master-nav.js"></script>
+  <script src="assets/js/master-layout.js"></script>
+  <script>
+    (function () {
+      var employees = [
+        { name: "Arjun Patel", code: "EMP001", dept: "HR Operations", base: ["P","P","P","P","P","W","W"] },
+        { name: "Samina Ali", code: "EMP014", dept: "Payroll", base: ["P","L","P","P","A","W","W"] },
+        { name: "Neha Gupta", code: "EMP026", dept: "Engineering", base: ["P","P","P","A","P","W","W"] },
+        { name: "Rakesh Jain", code: "EMP033", dept: "Admin", base: ["P","P","L","P","P","W","W"] },
+        { name: "Fatima Khan", code: "EMP040", dept: "HR Operations", base: ["P","A","P","P","P","W","W"] }
+      ];
+
+      var days = 31;
+      var gridHead = document.getElementById("gridHead");
+      var gridBody = document.getElementById("gridBody");
+      var monthPicker = document.getElementById("monthPicker");
+      var yearPicker = document.getElementById("yearPicker");
+      var editDayModal = new bootstrap.Modal(document.getElementById("editDayModal"));
+      var editDayForm = document.getElementById("editDayForm");
+      var activeCell = null;
+      var bulkUpdateModal = new bootstrap.Modal(document.getElementById("bulkUpdateModal"));
+      var bulkUpdateForm = document.getElementById("bulkUpdateForm");
+      var bulkDay = document.getElementById("bulkDay");
+      var bulkStatus = document.getElementById("bulkStatus");
+      var bulkRemarks = document.getElementById("bulkRemarks");
+      var generatePayrollModal = new bootstrap.Modal(document.getElementById("generatePayrollModal"));
+
+      var exportAttendanceBtn = document.getElementById("exportAttendanceBtn");
+      var bulkUpdateBtn = document.getElementById("bulkUpdateBtn");
+      var generatePayrollBtn = document.getElementById("generatePayrollBtn");
+
+      exportAttendanceBtn.addEventListener("click", function () {
+        alert("Export Attendance (demo)");
+      });
+      bulkUpdateBtn.addEventListener("click", function () {
+        bulkUpdateModal.show();
+      });
+      generatePayrollBtn.addEventListener("click", function () {
+        generatePayrollModal.show();
+      });
+
+      for (var d = 1; d <= days; d += 1) {
+        var opt = document.createElement("option");
+        opt.value = String(d);
+        opt.textContent = "Day " + d;
+        bulkDay.appendChild(opt);
+      }
+
+      function statusClass(status) {
+        if (status === "P") return "status-p";
+        if (status === "A") return "status-a";
+        if (status === "L") return "status-l";
+        if (status === "H") return "status-h";
+        return "status-w";
+      }
+
+      function buildHead() {
+        var row = document.createElement("tr");
+        row.innerHTML = '<th class="name-col">Employee Name</th><th class="code-col">Employee Code</th>';
+        for (var d = 1; d <= days; d += 1) {
+          row.innerHTML += '<th>' + d + '</th>';
+        }
+        row.innerHTML += '<th class="summary-col">P</th><th class="summary-col">A</th><th class="summary-col">L</th><th class="summary-col">Late</th><th class="summary-col">WD</th>';
+        gridHead.innerHTML = "";
+        gridHead.appendChild(row);
+      }
+
+      function isWeekend(dayNum) {
+        var y = Number(yearPicker.value);
+        var m = Number(monthPicker.value);
+        var dt = new Date(y, m, dayNum);
+        var weekday = dt.getDay();
+        return weekday === 0 || weekday === 6;
+      }
+
+      function generateStatus(emp, dayNum) {
+        if (dayNum === 15) return "H";
+        if (isWeekend(dayNum)) return "W";
+        return emp.base[(dayNum - 1) % emp.base.length];
+      }
+
+      function summarizeRow(statuses) {
+        var p = 0, a = 0, l = 0, late = 0, wd = 0;
+        statuses.forEach(function (s, idx) {
+          var dayNum = idx + 1;
+          if (s === "P") { p += 1; wd += 1; }
+          else if (s === "A") { a += 1; wd += 1; }
+          else if (s === "L") { l += 1; wd += 1; }
+          if (s === "P" && dayNum % 9 === 0) late += 1;
+          if (s === "W" || s === "H") {
+            // do not count in working days
+          }
+        });
+        return { p: p, a: a, l: l, late: late, wd: wd };
+      }
+
+      function buildBody() {
+        gridBody.innerHTML = "";
+        employees.forEach(function (emp, rIdx) {
+          var row = document.createElement("tr");
+          var statuses = [];
+          row.innerHTML = '<td class="name-col">' + emp.name + '</td><td class="code-col">' + emp.code + '</td>';
+          for (var d = 1; d <= days; d += 1) {
+            var s = generateStatus(emp, d);
+            statuses.push(s);
+            var weekendClass = isWeekend(d) ? "weekend" : "";
+            var holidayClass = s === "H" ? "holiday" : "";
+            row.innerHTML += '<td class="day-cell ' + weekendClass + ' ' + holidayClass + ' focusable" tabindex="0" data-row="' + rIdx + '" data-day="' + d + '" data-status="' + s + '"><span class="status-pill ' + statusClass(s) + '">' + s + '</span></td>';
+          }
+          var sum = summarizeRow(statuses);
+          row.innerHTML += '<td class="summary-col">' + sum.p + '</td><td class="summary-col">' + sum.a + '</td><td class="summary-col">' + sum.l + '</td><td class="summary-col">' + sum.late + '</td><td class="summary-col">' + sum.wd + '</td>';
+          gridBody.appendChild(row);
+        });
+      }
+
+      function getCell(row, day) {
+        return gridBody.querySelector('.day-cell[data-row="' + row + '"][data-day="' + day + '"]');
+      }
+
+      function setActiveCell(cell) {
+        if (activeCell) activeCell.classList.remove("active-cell");
+        activeCell = cell;
+        if (activeCell) activeCell.classList.add("active-cell");
+      }
+
+      function openEdit(cell) {
+        setActiveCell(cell);
+        document.getElementById("editStatus").value = cell.getAttribute("data-status");
+        document.getElementById("editRemarks").value = "";
+        editDayModal.show();
+      }
+
+      gridBody.addEventListener("click", function (event) {
+        var cell = event.target.closest(".day-cell");
+        if (!cell) return;
+        openEdit(cell);
+      });
+
+      gridBody.addEventListener("keydown", function (event) {
+        var cell = event.target.closest(".day-cell");
+        if (!cell) return;
+        var row = Number(cell.getAttribute("data-row"));
+        var day = Number(cell.getAttribute("data-day"));
+        if (event.key === "Enter") {
+          event.preventDefault();
+          openEdit(cell);
+          return;
+        }
+        if (event.key === "ArrowRight" || event.key === "ArrowLeft" || event.key === "ArrowUp" || event.key === "ArrowDown") {
+          event.preventDefault();
+          var nRow = row;
+          var nDay = day;
+          if (event.key === "ArrowRight") nDay += 1;
+          if (event.key === "ArrowLeft") nDay -= 1;
+          if (event.key === "ArrowUp") nRow -= 1;
+          if (event.key === "ArrowDown") nRow += 1;
+          if (nDay < 1 || nDay > days || nRow < 0 || nRow >= employees.length) return;
+          var next = getCell(nRow, nDay);
+          if (next) next.focus();
+        }
+      });
+
+      editDayForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        if (!activeCell) return;
+        var status = document.getElementById("editStatus").value;
+        activeCell.setAttribute("data-status", status);
+        activeCell.classList.remove("weekend");
+        activeCell.classList.remove("holiday");
+        activeCell.innerHTML = '<span class="status-pill ' + statusClass(status) + '">' + status + '</span>';
+        var dayNum = Number(activeCell.getAttribute("data-day"));
+        if (status === "W") activeCell.classList.add("weekend");
+        if (status === "H") activeCell.classList.add("holiday");
+        // Update row summaries after edit
+        var rowIdx = Number(activeCell.getAttribute("data-row"));
+        recomputeRow(rowIdx);
+        editDayModal.hide();
+        activeCell.focus();
+      });
+
+      function recomputeRow(rowIdx) {
+        var tr = gridBody.querySelector('tr[data-row-idx="' + rowIdx + '"]');
+        if (tr) {
+          // not used; keep for future
+        }
+        var row = gridBody.children[rowIdx];
+        if (!row) return;
+        var statuses = [];
+        for (var d = 1; d <= days; d += 1) {
+          var cell = getCell(rowIdx, d);
+          if (!cell) statuses.push("W");
+          else statuses.push(cell.getAttribute("data-status"));
+        }
+        var sum = summarizeRow(statuses);
+        // Summary columns are after the two sticky columns and 31 day cells
+        var summaryCells = row.querySelectorAll("td.summary-col");
+        if (summaryCells && summaryCells.length >= 5) {
+          summaryCells[0].textContent = sum.p;
+          summaryCells[1].textContent = sum.a;
+          summaryCells[2].textContent = sum.l;
+          summaryCells[3].textContent = sum.late;
+          summaryCells[4].textContent = sum.wd;
+        }
+      }
+
+      // Bulk update: apply a status to every cell for the selected day
+      bulkUpdateForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var dayNum = Number(bulkDay.value);
+        var status = bulkStatus.value;
+        var remarks = (bulkRemarks.value || "").trim();
+
+        for (var r = 0; r < employees.length; r += 1) {
+          var cell = getCell(r, dayNum);
+          if (!cell) continue;
+          cell.setAttribute("data-status", status);
+          cell.innerHTML = '<span class="status-pill ' + statusClass(status) + '">' + status + '</span>';
+          cell.classList.remove("weekend");
+          cell.classList.remove("holiday");
+          if (status === "W") cell.classList.add("weekend");
+          if (status === "H") cell.classList.add("holiday");
+          if (remarks) cell.setAttribute("data-remarks", remarks);
+          else cell.removeAttribute("data-remarks");
+          // update row summary after each row edit
+          recomputeRow(r);
+        }
+
+        bulkUpdateModal.hide();
+        // Focus the first updated cell for keyboard users
+        var first = getCell(0, dayNum);
+        if (first) first.focus();
+      });
+
+      monthPicker.addEventListener("change", function () { buildBody(); });
+      yearPicker.addEventListener("change", function () { buildBody(); });
+
+      var now = new Date();
+      monthPicker.value = String(now.getMonth());
+      yearPicker.value = String(now.getFullYear());
+
+      buildHead();
+      buildBody();
+    })();
+  </script>
+</body>
+</html>

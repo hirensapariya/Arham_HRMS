@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Dashboard - AHRM Suite</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/layout.css" rel="stylesheet">
+  <link href="assets/css/employee-dashboard.css" rel="stylesheet">
+</head>
+<body>
+  <div class="layout-shell">
+    <aside class="sidebar" id="sidebar">
+      <a href="index.html" class="sidebar-brand text-decoration-none text-reset">
+        <span class="brand-icon"><i class="bi bi-building"></i></span>
+        <span class="brand-text">AHRM Suite</span>
+      </a>
+      <nav class="sidebar-menu" id="ahrmMasterNav" aria-label="Primary navigation"></nav>
+    </aside>
+
+    <main class="layout-main">
+      <header class="topbar">
+        <nav class="navbar navbar-expand px-3">
+          <button class="btn btn-outline-secondary me-2" id="sidebarToggle" type="button" aria-label="Toggle sidebar"><i class="bi bi-list"></i></button>
+          <div class="input-group search-box d-none d-md-flex">
+            <span class="input-group-text bg-body border-end-0"><i class="bi bi-search"></i></span>
+            <input type="search" class="form-control border-start-0" placeholder="Search attendance, leave, payroll...">
+          </div>
+          <div class="ms-auto d-flex align-items-center gap-2">
+            <button class="btn btn-outline-secondary" id="themeToggle" type="button" aria-label="Toggle theme"><i class="bi bi-moon-stars"></i></button>
+          </div>
+        </nav>
+      </header>
+
+      <section class="page-wrapper">
+        <div class="page-header mb-3">
+          <h1 class="h4 mb-1 emp-title">Employee Dashboard</h1>
+          <p class="mb-0 emp-subtitle">Quick access to today's attendance, alerts, and actions.</p>
+        </div>
+
+        <section class="emp-card p-3 p-md-4 mb-3" aria-labelledby="punchTitle">
+          <h2 class="h6 mb-3 emp-title" id="punchTitle">Punch In / Punch Out</h2>
+          <div class="row g-3 align-items-center">
+            <div class="col-12 col-lg-7">
+              <div class="punch-card p-3">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                  <span id="punchStatus" class="punch-status status-out"><i class="bi bi-record-circle"></i>Checked Out</span>
+                  <div class="text-end">
+                    <div class="small text-secondary">Current Time</div>
+                    <div class="time-display" id="currentTime">--:--:--</div>
+                  </div>
+                </div>
+                <div class="row g-2">
+                  <div class="col-12 col-md-6">
+                    <button type="button" id="punchInBtn" class="btn btn-success punch-btn w-100"><i class="bi bi-box-arrow-in-right me-1"></i>Punch In</button>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <button type="button" id="punchOutBtn" class="btn btn-danger punch-btn w-100" disabled><i class="bi bi-box-arrow-right me-1"></i>Punch Out</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-12 col-lg-5">
+              <div class="row g-2">
+                <div class="col-6">
+                  <div class="summary-item">
+                    <div class="summary-label">Punch In Time</div>
+                    <p id="todayPunchIn" class="summary-value">--:--</p>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="summary-item">
+                    <div class="summary-label">Punch Out Time</div>
+                    <p id="todayPunchOut" class="summary-value">--:--</p>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="summary-item">
+                    <div class="summary-label">Working Hours</div>
+                    <p id="todayHours" class="summary-value">00:00 hrs</p>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="summary-item">
+                    <div class="summary-label">Status</div>
+                    <p class="summary-value"><span id="todayStatus" class="status-pill status-present"><i class="bi bi-check-circle-fill"></i>On Time</span></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="row g-3 mb-3">
+          <div class="col-12 col-xl-8">
+            <section class="emp-card p-3 p-md-4 h-100" aria-labelledby="monthlySummaryTitle">
+              <h2 class="h6 mb-3 emp-title" id="monthlySummaryTitle">Monthly Summary</h2>
+              <div class="row g-2">
+                <div class="col-6 col-lg-3">
+                  <div class="month-card p-3">
+                    <div class="small text-secondary">Present Days</div>
+                    <p class="month-value text-success">19</p>
+                  </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                  <div class="month-card p-3">
+                    <div class="small text-secondary">Absent Days</div>
+                    <p class="month-value text-danger">2</p>
+                  </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                  <div class="month-card p-3">
+                    <div class="small text-secondary">Leaves</div>
+                    <p class="month-value text-primary">1</p>
+                  </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                  <div class="month-card p-3">
+                    <div class="small text-secondary">Late Count</div>
+                    <p class="month-value text-warning">3</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+          <div class="col-12 col-xl-4">
+            <section class="emp-card p-3 p-md-4 h-100" aria-labelledby="quickActionsTitle">
+              <h2 class="h6 mb-3 emp-title" id="quickActionsTitle">Quick Actions</h2>
+              <div class="d-grid gap-2">
+                <button type="button" class="btn btn-primary quick-btn"><i class="bi bi-calendar-plus me-1"></i>Apply Leave</button>
+                <button type="button" class="btn btn-outline-primary quick-btn"><i class="bi bi-pencil-square me-1"></i>Request Attendance Correction</button>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-12 col-xl-8">
+            <section class="emp-card p-3 p-md-4 h-100" aria-labelledby="notificationsTitle">
+              <h2 class="h6 mb-3 emp-title" id="notificationsTitle">Notifications / Alerts</h2>
+              <div class="d-grid gap-2" id="notificationsList">
+                <button type="button" class="alert-item focusable">
+                  <span><i class="bi bi-check2-circle text-success me-2"></i>Leave request approved for 12 Apr</span>
+                  <span class="badge text-bg-success">Approved</span>
+                </button>
+                <button type="button" class="alert-item focusable">
+                  <span><i class="bi bi-exclamation-circle text-danger me-2"></i>Missed punch detected on 10 Apr</span>
+                  <span class="badge text-bg-danger">Action</span>
+                </button>
+                <button type="button" class="alert-item focusable">
+                  <span><i class="bi bi-clock-history text-warning me-2"></i>You were late by 18 mins yesterday</span>
+                  <span class="badge text-bg-warning">Warning</span>
+                </button>
+              </div>
+            </section>
+          </div>
+          <div class="col-12 col-xl-4">
+            <section class="emp-card p-3 p-md-4 h-100" aria-labelledby="teamSummaryTitle">
+              <h2 class="h6 mb-2 emp-title" id="teamSummaryTitle">Team Attendance Summary</h2>
+              <p class="small text-secondary mb-3">Quick view of today's team presence.</p>
+
+              <div class="d-grid gap-2">
+                <div class="alert-item">
+                  <span><i class="bi bi-people-fill text-primary me-2"></i>Total Team Members</span>
+                  <span class="badge text-bg-primary">12</span>
+                </div>
+                <div class="alert-item">
+                  <span><i class="bi bi-check-circle-fill text-success me-2"></i>Present</span>
+                  <span class="badge text-bg-success">9</span>
+                </div>
+                <div class="alert-item">
+                  <span><i class="bi bi-calendar-check text-info me-2"></i>On Leave</span>
+                  <span class="badge text-bg-info">2</span>
+                </div>
+                <div class="alert-item">
+                  <span><i class="bi bi-person-x-fill text-danger me-2"></i>Absent</span>
+                  <span class="badge text-bg-danger">1</span>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer py-3 px-4">
+        <small class="text-secondary">&copy; 2026 AHRM Suite. All rights reserved.</small>
+      </footer>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/master-nav.js"></script>
+  <script src="assets/js/master-layout.js"></script>
+  <script>
+    (function () {
+      const notifications = Array.from(document.querySelectorAll("#notificationsList .alert-item"));
+
+      const punchInBtn = document.getElementById("punchInBtn");
+      const punchOutBtn = document.getElementById("punchOutBtn");
+      const punchStatus = document.getElementById("punchStatus");
+      const currentTime = document.getElementById("currentTime");
+      const todayPunchIn = document.getElementById("todayPunchIn");
+      const todayPunchOut = document.getElementById("todayPunchOut");
+      const todayHours = document.getElementById("todayHours");
+      const todayStatus = document.getElementById("todayStatus");
+
+      let punchInDate = null;
+
+      function formatTime(date) {
+        return date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      }
+
+      function tickClock() {
+        currentTime.textContent = formatTime(new Date());
+      }
+
+      function setCheckedIn() {
+        const now = new Date();
+        punchInDate = now;
+        todayPunchIn.textContent = formatTime(now);
+        punchStatus.className = "punch-status status-in";
+        punchStatus.innerHTML = '<i class="bi bi-check-circle-fill"></i>Checked In';
+        punchInBtn.disabled = true;
+        punchOutBtn.disabled = false;
+      }
+
+      function setCheckedOut() {
+        const now = new Date();
+        todayPunchOut.textContent = formatTime(now);
+        punchStatus.className = "punch-status status-out";
+        punchStatus.innerHTML = '<i class="bi bi-record-circle"></i>Checked Out';
+        punchInBtn.disabled = false;
+        punchOutBtn.disabled = true;
+
+        if (punchInDate) {
+          const diffMs = now.getTime() - punchInDate.getTime();
+          const hours = Math.floor(diffMs / 3600000);
+          const minutes = Math.floor((diffMs % 3600000) / 60000);
+          todayHours.textContent = String(hours).padStart(2, "0") + ":" + String(minutes).padStart(2, "0") + " hrs";
+        }
+      }
+
+      punchInBtn.addEventListener("click", setCheckedIn);
+      punchOutBtn.addEventListener("click", setCheckedOut);
+
+      [punchInBtn, punchOutBtn].forEach(function (btn) {
+        btn.addEventListener("keydown", function (event) {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            btn.click();
+          }
+        });
+      });
+
+      notifications.forEach(function (item, index) {
+        item.addEventListener("keydown", function (event) {
+          if (event.key !== "ArrowDown" && event.key !== "ArrowUp") {
+            return;
+          }
+          event.preventDefault();
+          const step = event.key === "ArrowDown" ? 1 : -1;
+          const next = (index + step + notifications.length) % notifications.length;
+          notifications[next].focus();
+        });
+        item.addEventListener("keydown", function (event) {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            item.click();
+          }
+        });
+      });
+
+      tickClock();
+      setInterval(tickClock, 1000);
+
+      todayStatus.className = "status-pill status-late";
+      todayStatus.innerHTML = '<i class="bi bi-clock-fill"></i>Late';
+    })();
+  </script>
+</body>
+</html>

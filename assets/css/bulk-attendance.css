@@ -1,0 +1,141 @@
+:root {
+  --ba-bg: #f4f7fc;
+  --ba-card: #ffffff;
+  --ba-border: #dbe3f1;
+  --ba-muted: #5e6c84;
+  --ba-primary: #3d74ff;
+  --ba-radius: 12px;
+}
+
+.page-wrapper {
+  background: var(--ba-bg);
+}
+
+.ba-card {
+  background: var(--ba-card);
+  border: 1px solid var(--ba-border);
+  border-radius: var(--ba-radius);
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+}
+
+.filter-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ba-muted);
+  margin-bottom: 0.3rem;
+}
+
+.form-select,
+.form-control,
+.btn,
+.btn-check + label {
+  border-radius: 10px;
+}
+
+.ba-action-btn {
+  min-height: 46px;
+  font-weight: 700;
+  padding: 0.55rem 0.75rem;
+}
+
+.emp-multiselect {
+  position: relative;
+}
+
+.emp-menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 8px);
+  z-index: 1055;
+  background: #fff;
+  border: 1px solid var(--ba-border);
+  border-radius: 12px;
+  box-shadow: 0 14px 28px rgba(15, 23, 42, 0.1);
+  display: none;
+}
+
+.emp-menu.open {
+  display: block;
+}
+
+.emp-menu input[type="search"] {
+  border-radius: 10px;
+}
+
+.emp-list {
+  max-height: 210px;
+  overflow: auto;
+  padding: 0.35rem 0.35rem 0.55rem;
+}
+
+.emp-option {
+  border-radius: 10px;
+  padding: 0.28rem 0.35rem;
+}
+
+.emp-option:hover {
+  background: rgba(61, 116, 255, 0.08);
+}
+
+.preview-pill {
+  background: rgba(61, 116, 255, 0.08);
+  border: 1px solid rgba(61, 116, 255, 0.18);
+  color: #1f4fbf;
+  border-radius: 999px;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.radio-card {
+  border: 1px solid var(--ba-border);
+  border-radius: 12px;
+  background: #fff;
+  padding: 0.6rem 0.75rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.radio-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(15, 23, 42, 0.08);
+}
+
+.btn-check:checked + .radio-card {
+  border-color: rgba(61, 116, 255, 0.6);
+  box-shadow: 0 0 0 0.24rem rgba(61, 116, 255, 0.15);
+}
+
+.time-only {
+  display: none;
+}
+
+.time-only.show {
+  display: block;
+}
+
+.focusable:focus-visible,
+.form-control:focus-visible,
+.form-select:focus-visible,
+.btn:focus-visible,
+.emp-option input:focus-visible + label,
+.radio-card:focus-visible {
+  outline: 0;
+  border-color: var(--ba-primary) !important;
+  box-shadow: 0 0 0 0.24rem rgba(61, 116, 255, 0.2);
+}
+
+@media (max-width: 767.98px) {
+  .emp-menu {
+    left: 0;
+    right: 0;
+  }
+  .ba-action-btn {
+    width: 100%;
+  }
+}
+

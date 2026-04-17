@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Management - AHRM Suite</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/layout.css" rel="stylesheet">
+  <link href="assets/css/employee-list.css" rel="stylesheet">
+</head>
+<body>
+  <div class="layout-shell">
+    <aside class="sidebar" id="sidebar">
+      <a href="index.html" class="sidebar-brand text-decoration-none text-reset">
+        <span class="brand-icon"><i class="bi bi-building"></i></span>
+        <span class="brand-text">AHRM Suite</span>
+      </a>
+      <nav class="sidebar-menu" id="ahrmMasterNav" aria-label="Primary navigation"></nav>
+    </aside>
+
+    <main class="layout-main">
+      <header class="topbar">
+        <nav class="navbar navbar-expand px-3">
+          <button class="btn btn-outline-secondary me-2" id="sidebarToggle" type="button" aria-label="Toggle sidebar"><i class="bi bi-list"></i></button>
+          <div class="input-group search-box d-none d-md-flex">
+            <span class="input-group-text bg-body border-end-0"><i class="bi bi-search"></i></span>
+            <input type="search" class="form-control border-start-0" placeholder="Search employees, reports, payroll...">
+          </div>
+          <div class="ms-auto d-flex align-items-center gap-2">
+            <button class="btn btn-outline-secondary" id="themeToggle" type="button" aria-label="Toggle theme"><i class="bi bi-moon-stars"></i></button>
+          </div>
+        </nav>
+      </header>
+
+      <section class="page-wrapper">
+        <div class="page-header-card p-3 p-md-4 mb-3">
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <h1 class="h4 page-title mb-0">Employee Management</h1>
+            <a class="btn btn-primary btn-mobile-full" href="add_employee.html"><i class="bi bi-person-plus me-1"></i>Add Employee</a>
+          </div>
+        </div>
+
+        <section class="content-card p-3 p-md-4 mb-3" aria-labelledby="filterTitle">
+          <h2 class="h6 mb-3" id="filterTitle">Filters</h2>
+          <form id="employeeFilterForm">
+            <div class="row g-3">
+              <div class="col-12 col-md-6 col-lg">
+                <label class="filter-label" for="companyFilter">Company</label>
+                <select class="form-select" id="companyFilter">
+                  <option>All Companies</option>
+                  <option>AHRM Technologies</option>
+                  <option>AHRM Services</option>
+                </select>
+              </div>
+              <div class="col-12 col-md-6 col-lg">
+                <label class="filter-label" for="branchFilter">Branch</label>
+                <select class="form-select" id="branchFilter">
+                  <option>All Branches</option>
+                  <option>Head Office</option>
+                  <option>Branch East</option>
+                </select>
+              </div>
+              <div class="col-12 col-md-6 col-lg">
+                <label class="filter-label" for="departmentFilter">Department</label>
+                <select class="form-select" id="departmentFilter">
+                  <option>All Departments</option>
+                  <option>HR Operations</option>
+                  <option>Payroll</option>
+                  <option>Engineering</option>
+                </select>
+              </div>
+              <div class="col-12 col-md-6 col-lg">
+                <label class="filter-label" for="statusFilter">Status</label>
+                <select class="form-select" id="statusFilter">
+                  <option value="">All Status</option>
+                  <option value="active">Active</option>
+                  <option value="inactive">Inactive</option>
+                </select>
+              </div>
+              <div class="col-12 col-lg-3">
+                <label class="filter-label" for="searchFilter">Search (Name / Code)</label>
+                <input type="search" class="form-control" id="searchFilter" placeholder="Type name or code...">
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <section class="content-card p-3 p-md-4" aria-labelledby="employeeTableTitle">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="h6 mb-0" id="employeeTableTitle">Employee List</h2>
+            <small class="text-secondary">Click row to open profile</small>
+          </div>
+          <div class="table-shell">
+            <table class="table table-compact align-middle mb-0">
+              <thead>
+                <tr>
+                  <th>Employee Name</th>
+                  <th>Employee Code</th>
+                  <th>Department</th>
+                  <th>Designation</th>
+                  <th>Shift</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="employeeTableBody">
+                <tr class="employee-row table-row-focus" tabindex="0" data-name="Aarav Sharma" data-code="EMP001">
+                  <td>Aarav Sharma</td>
+                  <td>EMP001</td>
+                  <td>HR Operations</td>
+                  <td>HR Executive</td>
+                  <td>General</td>
+                  <td><span class="status-badge status-active"><i class="bi bi-check-circle-fill"></i>Active</span></td>
+                  <td>
+                    <button class="btn btn-sm btn-outline-secondary action-btn edit-btn" type="button">Edit</button>
+                  </td>
+                </tr>
+                <tr class="employee-row table-row-focus" tabindex="0" data-name="Neha Gupta" data-code="EMP014">
+                  <td>Neha Gupta</td>
+                  <td>EMP014</td>
+                  <td>Payroll</td>
+                  <td>Payroll Officer</td>
+                  <td>Morning</td>
+                  <td><span class="status-badge status-active"><i class="bi bi-check-circle-fill"></i>Active</span></td>
+                  <td>
+                    <button class="btn btn-sm btn-outline-secondary action-btn edit-btn" type="button">Edit</button>
+                  </td>
+                </tr>
+                <tr class="employee-row table-row-focus" tabindex="0" data-name="Rohan Singh" data-code="EMP026">
+                  <td>Rohan Singh</td>
+                  <td>EMP026</td>
+                  <td>Engineering</td>
+                  <td>Software Engineer</td>
+                  <td>General</td>
+                  <td><span class="status-badge status-inactive"><i class="bi bi-person-x-fill"></i>Inactive</span></td>
+                  <td>
+                    <button class="btn btn-sm btn-outline-secondary action-btn edit-btn" type="button">Edit</button>
+                  </td>
+                </tr>
+                <tr class="employee-row table-row-focus" tabindex="0" data-name="Fatima Khan" data-code="EMP033">
+                  <td>Fatima Khan</td>
+                  <td>EMP033</td>
+                  <td>Admin</td>
+                  <td>Admin Assistant</td>
+                  <td>Evening</td>
+                  <td><span class="status-badge status-active"><i class="bi bi-check-circle-fill"></i>Active</span></td>
+                  <td>
+                    <button class="btn btn-sm btn-outline-secondary action-btn edit-btn" type="button">Edit</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <div class="modal fade" id="employeeProfileModal" tabindex="-1" aria-labelledby="employeeProfileModalLabel" aria-hidden="true">
+          <div class="modal-dialog modal-lg modal-dialog-scrollable modal-fullscreen-sm-down">
+            <div class="modal-content profile-modal">
+              <div class="modal-header">
+                <h2 class="modal-title h5 mb-0" id="employeeProfileModalLabel">Employee Profile</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+              <div class="modal-body">
+                <section class="modal-section-card mb-3">
+                  <h3 class="section-title-sm"><i class="bi bi-person-vcard me-2"></i>Basic Information</h3>
+                  <div class="detail-grid">
+                    <div><span class="detail-label">Employee Name</span><span id="pName" class="detail-value">-</span></div>
+                    <div><span class="detail-label">Employee Code</span><span id="pCode" class="detail-value">-</span></div>
+                    <div><span class="detail-label">Email</span><span id="pEmail" class="detail-value">-</span></div>
+                    <div><span class="detail-label">Mobile</span><span id="pMobile" class="detail-value">-</span></div>
+                  </div>
+                </section>
+                <section class="modal-section-card mb-3">
+                  <h3 class="section-title-sm"><i class="bi bi-diagram-3 me-2"></i>Organization Details</h3>
+                  <div class="detail-grid">
+                    <div><span class="detail-label">Department</span><span id="pDepartment" class="detail-value">-</span></div>
+                    <div><span class="detail-label">Designation</span><span id="pDesignation" class="detail-value">-</span></div>
+                    <div><span class="detail-label">Reporting Manager</span><span id="pManager" class="detail-value">-</span></div>
+                    <div><span class="detail-label">Role</span><span id="pRole" class="detail-value">-</span></div>
+                  </div>
+                </section>
+                <section class="modal-section-card mb-3">
+                  <h3 class="section-title-sm"><i class="bi bi-clock-history me-2"></i>Shift & Attendance</h3>
+                  <div class="detail-grid">
+                    <div><span class="detail-label">Shift</span><span id="pShift" class="detail-value">-</span></div>
+                    <div><span class="detail-label">Week Off</span><span id="pWeekOff" class="detail-value">-</span></div>
+                    <div><span class="detail-label">Geo Enabled</span><span id="pGeoEnabled" class="detail-value">-</span></div>
+                    <div><span class="detail-label">Geo Area</span><span id="pGeoArea" class="detail-value">-</span></div>
+                  </div>
+                </section>
+                <section class="modal-section-card mb-3">
+                  <h3 class="section-title-sm"><i class="bi bi-briefcase me-2"></i>Employment Details</h3>
+                  <div class="detail-grid">
+                    <div><span class="detail-label">Joining Date</span><span id="pJoiningDate" class="detail-value">-</span></div>
+                    <div><span class="detail-label">Type</span><span id="pEmpType" class="detail-value">-</span></div>
+                    <div><span class="detail-label">Work Location</span><span id="pWorkLocation" class="detail-value">-</span></div>
+                    <div><span class="detail-label">Status</span><span id="pStatus" class="detail-value">-</span></div>
+                  </div>
+                </section>
+                <section class="modal-section-card mb-3">
+                  <h3 class="section-title-sm"><i class="bi bi-cash-coin me-2"></i>Salary & Statutory</h3>
+                  <div class="detail-grid">
+                    <div><span class="detail-label">CTC</span><span id="pCtc" class="detail-value">-</span></div>
+                    <div><span class="detail-label">PAN</span><span id="pPan" class="detail-value">-</span></div>
+                    <div><span class="detail-label">PF Number</span><span id="pPf" class="detail-value">-</span></div>
+                    <div><span class="detail-label">UAN Number</span><span id="pUan" class="detail-value">-</span></div>
+                  </div>
+                </section>
+                <section class="modal-section-card mb-3">
+                  <h3 class="section-title-sm"><i class="bi bi-bank me-2"></i>Bank Details</h3>
+                  <div class="detail-grid">
+                    <div><span class="detail-label">Bank Name</span><span id="pBank" class="detail-value">-</span></div>
+                    <div><span class="detail-label">Account Number</span><span id="pAccount" class="detail-value">-</span></div>
+                    <div><span class="detail-label">IFSC Code</span><span id="pIfsc" class="detail-value">-</span></div>
+                  </div>
+                </section>
+                <section class="modal-section-card">
+                  <h3 class="section-title-sm"><i class="bi bi-file-earmark-text me-2"></i>Documents</h3>
+                  <ul id="pDocuments" class="document-list mb-0"></ul>
+                </section>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal fade" id="employeeEditModal" tabindex="-1" aria-labelledby="employeeEditModalLabel" aria-hidden="true">
+          <div class="modal-dialog modal-xl modal-dialog-scrollable modal-fullscreen-sm-down">
+            <div class="modal-content edit-modal">
+              <div class="modal-header">
+                <h2 class="modal-title h5 mb-0" id="employeeEditModalLabel">Edit Employee</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+              <div class="modal-body">
+                <form id="employeeEditForm" novalidate>
+                  <ul class="nav nav-tabs flex-nowrap overflow-auto mb-3" id="editTabs" role="tablist">
+                    <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#editBasic" type="button">Basic</button></li>
+                    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#editOrganization" type="button">Organization</button></li>
+                    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#editShift" type="button">Shift</button></li>
+                    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#editEmployment" type="button">Employment</button></li>
+                    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#editSalary" type="button">Salary</button></li>
+                    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#editBank" type="button">Bank</button></li>
+                  </ul>
+                  <div class="tab-content">
+                    <div class="tab-pane fade show active" id="editBasic">
+                      <div class="modal-section-card mb-3">
+                        <h3 class="section-title-sm">Basic Information</h3>
+                        <div class="row g-2">
+                          <div class="col-12 col-md-4"><label class="filter-label">Employee Code</label><input id="eCode" class="form-control" readonly></div>
+                          <div class="col-12 col-md-4"><label class="filter-label">First Name</label><input id="eFirstName" class="form-control"></div>
+                          <div class="col-12 col-md-4"><label class="filter-label">Last Name</label><input id="eLastName" class="form-control"></div>
+                          <div class="col-12 col-md-4"><label class="filter-label">Mobile</label><input id="eMobile" class="form-control"></div>
+                          <div class="col-12 col-md-4"><label class="filter-label">Email</label><input id="eEmail" class="form-control"></div>
+                          <div class="col-12 col-md-4"><label class="filter-label">DOB</label><input id="eDob" type="date" class="form-control"></div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="tab-pane fade" id="editOrganization">
+                      <div class="modal-section-card mb-3">
+                        <h3 class="section-title-sm">Organization Details</h3>
+                        <div class="row g-2">
+                          <div class="col-12 col-md-4"><label class="filter-label">Department</label><input id="eDepartment" class="form-control"></div>
+                          <div class="col-12 col-md-4"><label class="filter-label">Designation</label><input id="eDesignation" class="form-control"></div>
+                          <div class="col-12 col-md-4"><label class="filter-label">Reporting Manager</label><input id="eManager" class="form-control"></div>
+                          <div class="col-12 col-md-4"><label class="filter-label">Role</label><select id="eRole" class="form-select"><option>Employee</option><option>HR</option><option>HOD</option><option>Director</option></select></div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="tab-pane fade" id="editShift">
+                      <div class="modal-section-card mb-3">
+                        <h3 class="section-title-sm">Shift & Attendance</h3>
+                        <div class="row g-2">
+                          <div class="col-12 col-md-4"><label class="filter-label">Shift</label><select id="eShift" class="form-select"><option>General</option><option>Morning</option><option>Evening</option></select></div>
+                          <div class="col-12 col-md-4"><label class="filter-label">Week Off</label><input id="eWeekOff" class="form-control"></div>
+                          <div class="col-12 col-md-4"><label class="filter-label">Geo Area</label><input id="eGeoArea" class="form-control"></div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="tab-pane fade" id="editEmployment">
+                      <div class="modal-section-card mb-3">
+                        <h3 class="section-title-sm">Employment Details</h3>
+                        <div class="row g-2">
+                          <div class="col-12 col-md-4"><label class="filter-label">Joining Date</label><input id="eJoiningDate" type="date" class="form-control"></div>
+                          <div class="col-12 col-md-4"><label class="filter-label">Type</label><select id="eEmpType" class="form-select"><option>Permanent</option><option>Contract</option><option>Intern</option></select></div>
+                          <div class="col-12 col-md-4"><label class="filter-label">Status</label><select id="eStatus" class="form-select"><option>Active</option><option>Inactive</option></select></div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="tab-pane fade" id="editSalary">
+                      <div class="modal-section-card mb-3">
+                        <h3 class="section-title-sm">Salary & Statutory</h3>
+                        <div class="row g-2">
+                          <div class="col-12 col-md-4"><label class="filter-label">CTC</label><input id="eCtc" class="form-control"></div>
+                          <div class="col-12 col-md-4"><label class="filter-label">PAN</label><input id="ePan" class="form-control"></div>
+                          <div class="col-12 col-md-4"><label class="filter-label">PF Number</label><input id="ePf" class="form-control"></div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="tab-pane fade" id="editBank">
+                      <div class="modal-section-card mb-3">
+                        <h3 class="section-title-sm">Bank Details</h3>
+                        <div class="row g-2">
+                          <div class="col-12 col-md-4"><label class="filter-label">Bank Name</label><input id="eBank" class="form-control"></div>
+                          <div class="col-12 col-md-4"><label class="filter-label">Account Number</label><input id="eAccount" class="form-control"></div>
+                          <div class="col-12 col-md-4"><label class="filter-label">IFSC</label><input id="eIfsc" class="form-control"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="d-flex justify-content-end gap-2 sticky-edit-actions">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer py-3 px-4">
+        <small class="text-secondary">&copy; 2026 AHRM Suite. All rights reserved.</small>
+      </footer>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/master-nav.js"></script>
+  <script src="assets/js/master-layout.js"></script>
+  <script>
+    (function () {
+      const searchFilter = document.getElementById("searchFilter");
+      const rows = Array.from(document.querySelectorAll(".employee-row"));
+      const profileModalEl = document.getElementById("employeeProfileModal");
+      const editModalEl = document.getElementById("employeeEditModal");
+      const profileModal = new bootstrap.Modal(profileModalEl);
+      const editModal = new bootstrap.Modal(editModalEl);
+      const editForm = document.getElementById("employeeEditForm");
+
+      const employeeData = {
+        EMP001: { name: "Aarav Sharma", email: "aarav.sharma@ahrm.com", mobile: "+91 98765 12001", department: "HR Operations", designation: "HR Executive", shift: "General", status: "Active", manager: "Neha Gupta", role: "HR", weekOff: "Sunday", geoEnabled: "Yes", geoArea: "Head Office Radius - 2km", joiningDate: "2022-07-15", empType: "Permanent", workLocation: "Office", ctc: "₹ 7,80,000", pan: "ABCPX1234K", pf: "PF102203", uan: "100284556789", bank: "HDFC Bank", account: "XXXXXX4587", ifsc: "HDFC0002301", docs: ["Aadhaar Front", "Aadhaar Back", "PAN Card", "Bank Proof"] },
+        EMP014: { name: "Neha Gupta", email: "neha.gupta@ahrm.com", mobile: "+91 98765 12014", department: "Payroll", designation: "Payroll Officer", shift: "Morning", status: "Active", manager: "Aarav Sharma", role: "Employee", weekOff: "Sunday", geoEnabled: "Yes", geoArea: "Pune Center Radius - 2.5km", joiningDate: "2021-05-10", empType: "Permanent", workLocation: "Office", ctc: "₹ 8,40,000", pan: "FGHPN5521L", pf: "PF109876", uan: "100294567812", bank: "ICICI Bank", account: "XXXXXX9103", ifsc: "ICIC0003344", docs: ["Aadhaar Front", "PAN Card", "Certificates"] },
+        EMP026: { name: "Rohan Singh", email: "rohan.singh@ahrm.com", mobile: "+91 98765 12026", department: "Engineering", designation: "Software Engineer", shift: "General", status: "Inactive", manager: "Fatima Khan", role: "Employee", weekOff: "Saturday, Sunday", geoEnabled: "No", geoArea: "Remote / Not Applicable", joiningDate: "2020-09-21", empType: "Contract", workLocation: "Remote", ctc: "₹ 11,20,000", pan: "JHKPR4455Q", pf: "PF114567", uan: "100225678943", bank: "Axis Bank", account: "XXXXXX1288", ifsc: "UTIB0001123", docs: ["Aadhaar Front", "PAN Card"] },
+        EMP033: { name: "Fatima Khan", email: "fatima.khan@ahrm.com", mobile: "+91 98765 12033", department: "Admin", designation: "Admin Assistant", shift: "Evening", status: "Active", manager: "Aarav Sharma", role: "Employee", weekOff: "Sunday", geoEnabled: "Yes", geoArea: "Mumbai Branch Radius - 2km", joiningDate: "2023-01-09", empType: "Intern", workLocation: "Hybrid", ctc: "₹ 4,80,000", pan: "QWERT8891Z", pf: "PF119023", uan: "100267891254", bank: "SBI", account: "XXXXXX6654", ifsc: "SBIN0004455", docs: ["Aadhaar Front", "Aadhaar Back", "Bank Proof"] }
+      };
+
+      function openProfile(row) {
+        rows.forEach(function (r) { r.classList.remove("row-selected"); });
+        row.classList.add("row-selected");
+        const code = row.getAttribute("data-code");
+        const data = employeeData[code];
+        if (!data) return;
+        document.getElementById("pName").textContent = data.name;
+        document.getElementById("pCode").textContent = code;
+        document.getElementById("pEmail").textContent = data.email;
+        document.getElementById("pMobile").textContent = data.mobile;
+        document.getElementById("pDepartment").textContent = data.department;
+        document.getElementById("pDesignation").textContent = data.designation;
+        document.getElementById("pManager").textContent = data.manager;
+        document.getElementById("pRole").textContent = data.role;
+        document.getElementById("pShift").textContent = data.shift;
+        document.getElementById("pWeekOff").textContent = data.weekOff;
+        document.getElementById("pGeoEnabled").textContent = data.geoEnabled;
+        document.getElementById("pGeoArea").textContent = data.geoArea;
+        document.getElementById("pJoiningDate").textContent = data.joiningDate;
+        document.getElementById("pEmpType").textContent = data.empType;
+        document.getElementById("pWorkLocation").textContent = data.workLocation;
+        document.getElementById("pStatus").textContent = data.status;
+        document.getElementById("pCtc").textContent = data.ctc;
+        document.getElementById("pPan").textContent = data.pan;
+        document.getElementById("pPf").textContent = data.pf;
+        document.getElementById("pUan").textContent = data.uan;
+        document.getElementById("pBank").textContent = data.bank;
+        document.getElementById("pAccount").textContent = data.account;
+        document.getElementById("pIfsc").textContent = data.ifsc;
+        const docs = document.getElementById("pDocuments");
+        docs.innerHTML = "";
+        data.docs.forEach(function (d) {
+          const li = document.createElement("li");
+          li.textContent = d;
+          docs.appendChild(li);
+        });
+        profileModal.show();
+      }
+
+      function openEdit(row) {
+        rows.forEach(function (r) { r.classList.remove("row-selected"); });
+        row.classList.add("row-selected");
+        const code = row.getAttribute("data-code");
+        const data = employeeData[code];
+        if (!data) return;
+        document.getElementById("eCode").value = code;
+        document.getElementById("eFirstName").value = data.name.split(" ")[0] || "";
+        document.getElementById("eLastName").value = data.name.split(" ").slice(1).join(" ");
+        document.getElementById("eMobile").value = data.mobile;
+        document.getElementById("eEmail").value = data.email;
+        document.getElementById("eDepartment").value = data.department;
+        document.getElementById("eDesignation").value = data.designation;
+        document.getElementById("eManager").value = data.manager;
+        document.getElementById("eRole").value = data.role;
+        document.getElementById("eShift").value = data.shift;
+        document.getElementById("eWeekOff").value = data.weekOff;
+        document.getElementById("eGeoArea").value = data.geoArea;
+        document.getElementById("eJoiningDate").value = data.joiningDate;
+        document.getElementById("eEmpType").value = data.empType;
+        document.getElementById("eStatus").value = data.status;
+        document.getElementById("eCtc").value = data.ctc;
+        document.getElementById("ePan").value = data.pan;
+        document.getElementById("ePf").value = data.pf;
+        document.getElementById("eBank").value = data.bank;
+        document.getElementById("eAccount").value = data.account;
+        document.getElementById("eIfsc").value = data.ifsc;
+        editModal.show();
+      }
+
+      rows.forEach(function (row) {
+        row.addEventListener("click", function (event) {
+          if (event.target.closest(".action-btn")) {
+            return;
+          }
+          openProfile(row);
+        });
+        row.addEventListener("keydown", function (event) {
+          if (event.key === "Enter") {
+            event.preventDefault();
+            openProfile(row);
+          }
+        });
+      });
+
+      document.querySelectorAll(".edit-btn").forEach(function (btn) {
+        btn.addEventListener("click", function (event) {
+          event.stopPropagation();
+          const row = btn.closest(".employee-row");
+          openEdit(row);
+        });
+        btn.addEventListener("keydown", function (event) {
+          if (event.key === "Enter") {
+            event.preventDefault();
+            openEdit(btn.closest(".employee-row"));
+          }
+        });
+      });
+
+      searchFilter.addEventListener("input", function () {
+        const keyword = searchFilter.value.trim().toLowerCase();
+        rows.forEach(function (row) {
+          const name = row.getAttribute("data-name").toLowerCase();
+          const code = row.getAttribute("data-code").toLowerCase();
+          row.style.display = name.includes(keyword) || code.includes(keyword) ? "" : "none";
+        });
+      });
+
+      editForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        editModal.hide();
+      });
+    })();
+  </script>
+</body>
+</html>

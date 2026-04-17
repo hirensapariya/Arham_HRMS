@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HOD Dashboard - AHRM Suite</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/layout.css" rel="stylesheet">
+  <link href="assets/css/hod-dashboard.css" rel="stylesheet">
+</head>
+<body>
+  <div class="layout-shell">
+    <aside class="sidebar" id="sidebar">
+      <a href="index.html" class="sidebar-brand text-decoration-none text-reset">
+        <span class="brand-icon"><i class="bi bi-building"></i></span>
+        <span class="brand-text">AHRM Suite</span>
+      </a>
+      <nav class="sidebar-menu" id="ahrmMasterNav" aria-label="Primary navigation"></nav>
+    </aside>
+
+    <main class="layout-main">
+      <header class="topbar">
+        <nav class="navbar navbar-expand px-3">
+          <button class="btn btn-outline-secondary me-2" id="sidebarToggle" type="button" aria-label="Toggle sidebar"><i class="bi bi-list"></i></button>
+          <div class="input-group search-box d-none d-md-flex">
+            <span class="input-group-text bg-body border-end-0"><i class="bi bi-search"></i></span>
+            <input type="search" class="form-control border-start-0" placeholder="Search team, attendance, approvals...">
+          </div>
+          <div class="ms-auto d-flex align-items-center gap-2">
+            <button class="btn btn-outline-secondary" id="themeToggle" type="button" aria-label="Toggle theme"><i class="bi bi-moon-stars"></i></button>
+          </div>
+        </nav>
+      </header>
+
+      <section class="page-wrapper">
+        <div class="page-header mb-3">
+          <h1 class="h4 mb-1 hod-title">HOD Dashboard</h1>
+          <p class="mb-0 hod-subtitle">Team attendance monitoring, approvals, and daily action center.</p>
+        </div>
+
+        <section class="mb-3" aria-labelledby="teamSummaryTitle">
+          <h2 class="visually-hidden" id="teamSummaryTitle">Team Summary Cards</h2>
+          <div class="row g-3">
+            <div class="col-6 col-lg-3">
+              <article class="summary-card p-3">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <span class="summary-icon total"><i class="bi bi-people-fill"></i></span>
+                </div>
+                <p class="summary-label">Total Team Members</p>
+                <p class="summary-value">24</p>
+              </article>
+            </div>
+            <div class="col-6 col-lg-3">
+              <article class="summary-card p-3">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <span class="summary-icon present"><i class="bi bi-check2-circle"></i></span>
+                </div>
+                <p class="summary-label">Present Today</p>
+                <p class="summary-value">19</p>
+              </article>
+            </div>
+            <div class="col-6 col-lg-3">
+              <article class="summary-card p-3">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <span class="summary-icon absent"><i class="bi bi-x-circle"></i></span>
+                </div>
+                <p class="summary-label">Absent Today</p>
+                <p class="summary-value">2</p>
+              </article>
+            </div>
+            <div class="col-6 col-lg-3">
+              <article class="summary-card p-3">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <span class="summary-icon late"><i class="bi bi-clock-history"></i></span>
+                </div>
+                <p class="summary-label">Late Members</p>
+                <p class="summary-value">3</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <div class="row g-3 mb-3">
+          <div class="col-12 col-xl-7">
+            <section class="hod-card p-3 p-md-4 h-100" aria-labelledby="approvalTitle">
+              <h2 class="h6 mb-3 hod-title" id="approvalTitle">Approvals (Top Priority)</h2>
+              <div class="d-grid gap-2" id="approvalList">
+                <div class="approval-item focusable" tabindex="0">
+                  <div>
+                    <div class="fw-semibold">Ayesha Khan</div>
+                    <div class="approval-meta">Leave Request • 15 Apr 2026</div>
+                  </div>
+                  <div class="d-flex flex-wrap gap-2">
+                    <button class="btn btn-success action-btn approve-btn" type="button">Approve</button>
+                    <button class="btn btn-outline-danger action-btn reject-btn" type="button">Reject</button>
+                  </div>
+                </div>
+                <div class="approval-item focusable" tabindex="0">
+                  <div>
+                    <div class="fw-semibold">Ravi Mehta</div>
+                    <div class="approval-meta">Attendance Correction • 14 Apr 2026</div>
+                  </div>
+                  <div class="d-flex flex-wrap gap-2">
+                    <button class="btn btn-success action-btn approve-btn" type="button">Approve</button>
+                    <button class="btn btn-outline-danger action-btn reject-btn" type="button">Reject</button>
+                  </div>
+                </div>
+                <div class="approval-item focusable" tabindex="0">
+                  <div>
+                    <div class="fw-semibold">Neha Gupta</div>
+                    <div class="approval-meta">Leave Request • 16 Apr 2026</div>
+                  </div>
+                  <div class="d-flex flex-wrap gap-2">
+                    <button class="btn btn-success action-btn approve-btn" type="button">Approve</button>
+                    <button class="btn btn-outline-danger action-btn reject-btn" type="button">Reject</button>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <div class="col-12 col-xl-5">
+            <section class="hod-card p-3 p-md-4 h-100" aria-labelledby="alertsTitle">
+              <h2 class="h6 mb-3 hod-title" id="alertsTitle">Alerts</h2>
+              <div class="d-grid gap-2" id="alertList">
+                <button type="button" class="alert-item focusable">
+                  <span><i class="bi bi-person-x-fill text-danger me-2"></i>Absent Team Members</span>
+                  <span class="badge text-bg-danger">2</span>
+                </button>
+                <button type="button" class="alert-item focusable">
+                  <span><i class="bi bi-clock-fill text-warning me-2"></i>Late Employees</span>
+                  <span class="badge text-bg-warning">3</span>
+                </button>
+                <button type="button" class="alert-item focusable">
+                  <span><i class="bi bi-exclamation-triangle-fill text-danger me-2"></i>Missed Punch Alerts</span>
+                  <span class="badge text-bg-danger">1</span>
+                </button>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-12 col-xl-8">
+            <section class="hod-card p-3 p-md-4 h-100" aria-labelledby="attendanceSnapshotTitle">
+              <h2 class="h6 mb-3 hod-title" id="attendanceSnapshotTitle">Team Attendance Snapshot</h2>
+              <div class="table-shell">
+                <table class="table align-middle mb-0">
+                  <thead>
+                    <tr>
+                      <th>Employee Name</th>
+                      <th>Punch In Time</th>
+                      <th>Working Hours</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Ayesha Khan</td>
+                      <td>09:02 AM</td>
+                      <td>07:12 hrs</td>
+                      <td><span class="status-badge status-present"><i class="bi bi-check-circle-fill"></i>Present</span></td>
+                    </tr>
+                    <tr>
+                      <td>Ravi Mehta</td>
+                      <td>09:28 AM</td>
+                      <td>06:40 hrs</td>
+                      <td><span class="status-badge status-late"><i class="bi bi-clock-fill"></i>Late</span></td>
+                    </tr>
+                    <tr>
+                      <td>Neha Gupta</td>
+                      <td>--</td>
+                      <td>00:00 hrs</td>
+                      <td><span class="status-badge status-absent"><i class="bi bi-x-circle-fill"></i>Absent</span></td>
+                    </tr>
+                    <tr>
+                      <td>Rakesh Jain</td>
+                      <td>08:56 AM</td>
+                      <td>07:24 hrs</td>
+                      <td><span class="status-badge status-present"><i class="bi bi-check-circle-fill"></i>Present</span></td>
+                    </tr>
+                    <tr>
+                      <td>Fatima Khan</td>
+                      <td>09:06 AM</td>
+                      <td>07:05 hrs</td>
+                      <td><span class="status-badge status-present"><i class="bi bi-check-circle-fill"></i>Present</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+
+          <div class="col-12 col-xl-4">
+            <section class="hod-card p-3 p-md-4 h-100" aria-labelledby="quickActionsTitle">
+              <h2 class="h6 mb-3 hod-title" id="quickActionsTitle">Quick Actions</h2>
+              <div class="d-grid gap-2 mb-3">
+                <button type="button" class="btn btn-primary quick-btn"><i class="bi bi-check2-square me-1"></i>Approve Leave</button>
+                <button type="button" class="btn btn-outline-primary quick-btn"><i class="bi bi-table me-1"></i>View Full Attendance</button>
+                <button type="button" class="btn btn-outline-secondary quick-btn"><i class="bi bi-bar-chart me-1"></i>Team Report</button>
+              </div>
+              <h3 class="h6 mb-2 hod-title">Weekly Attendance Trend</h3>
+              <canvas id="weeklyTrend" role="img" aria-label="Weekly team attendance trend"></canvas>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer py-3 px-4">
+        <small class="text-secondary">&copy; 2026 AHRM Suite. All rights reserved.</small>
+      </footer>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/master-nav.js"></script>
+  <script src="assets/js/master-layout.js"></script>
+  <script>
+    (function () {
+      const approvalItems = Array.from(document.querySelectorAll("#approvalList .approval-item"));
+      const alertItems = Array.from(document.querySelectorAll("#alertList .alert-item"));
+
+      approvalItems.forEach(function (item, index) {
+        item.addEventListener("keydown", function (event) {
+          if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+          event.preventDefault();
+          const step = event.key === "ArrowDown" ? 1 : -1;
+          const next = (index + step + approvalItems.length) % approvalItems.length;
+          approvalItems[next].focus();
+        });
+      });
+
+      document.querySelectorAll(".approve-btn, .reject-btn").forEach(function (btn) {
+        btn.addEventListener("keydown", function (event) {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            btn.click();
+          }
+        });
+      });
+
+      alertItems.forEach(function (item, index) {
+        item.addEventListener("keydown", function (event) {
+          if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+          event.preventDefault();
+          const step = event.key === "ArrowDown" ? 1 : -1;
+          const next = (index + step + alertItems.length) % alertItems.length;
+          alertItems[next].focus();
+        });
+      });
+
+      const canvas = document.getElementById("weeklyTrend");
+      const ctx = canvas.getContext("2d");
+      const labels = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+      const values = [20, 21, 19, 22, 19, 18, 21];
+
+      function drawChart() {
+        const dpr = window.devicePixelRatio || 1;
+        const cssWidth = canvas.clientWidth;
+        const cssHeight = canvas.clientHeight;
+        canvas.width = cssWidth * dpr;
+        canvas.height = cssHeight * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const width = cssWidth;
+        const height = cssHeight;
+        const padding = { top: 18, right: 16, bottom: 30, left: 28 };
+        const chartWidth = width - padding.left - padding.right;
+        const chartHeight = height - padding.top - padding.bottom;
+        const min = Math.min.apply(null, values) - 1;
+        const max = Math.max.apply(null, values) + 1;
+
+        ctx.clearRect(0, 0, width, height);
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = "#dbe3f1";
+        ctx.fillStyle = "#5e6c84";
+        ctx.font = "12px Inter, Segoe UI, Arial";
+
+        for (let i = 0; i <= 3; i += 1) {
+          const y = padding.top + (chartHeight / 3) * i;
+          ctx.beginPath();
+          ctx.moveTo(padding.left, y);
+          ctx.lineTo(width - padding.right, y);
+          ctx.stroke();
+        }
+
+        ctx.beginPath();
+        values.forEach(function (value, idx) {
+          const x = padding.left + (idx / (values.length - 1)) * chartWidth;
+          const ratio = (value - min) / (max - min);
+          const y = padding.top + (1 - ratio) * chartHeight;
+          if (idx === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.strokeStyle = "#3d74ff";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        values.forEach(function (value, idx) {
+          const x = padding.left + (idx / (values.length - 1)) * chartWidth;
+          const ratio = (value - min) / (max - min);
+          const y = padding.top + (1 - ratio) * chartHeight;
+          ctx.beginPath();
+          ctx.arc(x, y, 3.5, 0, Math.PI * 2);
+          ctx.fillStyle = "#3d74ff";
+          ctx.fill();
+          ctx.fillStyle = "#5e6c84";
+          ctx.textAlign = "center";
+          ctx.fillText(labels[idx], x, height - 10);
+        });
+      }
+
+      window.addEventListener("resize", drawChart);
+      drawChart();
+    })();
+  </script>
+</body>
+</html>

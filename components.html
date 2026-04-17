@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HRMS Reusable UI Component Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/layout.css" rel="stylesheet">
+  <link href="assets/css/components.css" rel="stylesheet">
+</head>
+<body>
+  <div class="layout-shell">
+    <aside class="sidebar" id="sidebar">
+      <a href="index.html" class="sidebar-brand text-decoration-none text-reset">
+        <span class="brand-icon"><i class="bi bi-building"></i></span>
+        <span class="brand-text">AHRM Suite</span>
+      </a>
+      <nav class="sidebar-menu" id="ahrmMasterNav" aria-label="Primary navigation"></nav>
+    </aside>
+    <main class="layout-main">
+      <header class="topbar">
+        <nav class="navbar navbar-expand px-3">
+          <button class="btn btn-outline-secondary me-2" id="sidebarToggle" type="button" aria-label="Toggle sidebar"><i class="bi bi-list"></i></button>
+          <div class="input-group search-box d-none d-md-flex">
+            <span class="input-group-text bg-body border-end-0"><i class="bi bi-search"></i></span>
+            <input type="search" class="form-control border-start-0" placeholder="Search in component library...">
+          </div>
+          <div class="ms-auto d-flex align-items-center gap-2">
+            <button class="btn btn-outline-secondary" id="themeToggle" type="button" aria-label="Toggle theme"><i class="bi bi-moon-stars"></i></button>
+          </div>
+        </nav>
+      </header>
+      <section class="page-wrapper">
+        <div class="page-header mb-3">
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-2">
+              <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Home</a></li>
+              <li class="breadcrumb-item active" aria-current="page">UI Component Library</li>
+            </ol>
+          </nav>
+          <h1 class="h5 mb-0">Reusable components</h1>
+        </div>
+        <main class="component-shell">
+    <header class="section-card p-4 mb-4">
+      <h1 class="h3 fw-bold mb-2">HRMS Reusable UI Component Library</h1>
+      <p class="mb-0 text-secondary">
+        Bootstrap 5 based components for Employee, Attendance, Payroll, and all enterprise HRMS modules.
+      </p>
+    </header>
+
+    <section class="section-card p-4" id="comp-inputs">
+      <h2 class="section-title">1) Input Fields</h2>
+      <p class="section-subtitle">Floating labels, validation states, strong focus styling, and keyboard-friendly form flow.</p>
+      <form class="mt-3" id="hrmsForm">
+        <div class="row g-3">
+          <div class="col-12 col-md-6">
+            <div class="form-floating">
+              <input type="text" class="form-control enter-next" id="employeeName" placeholder="Employee Name" required>
+              <label for="employeeName">Employee Name</label>
+            </div>
+          </div>
+          <div class="col-12 col-md-6">
+            <div class="form-floating">
+              <input type="email" class="form-control enter-next" id="emailAddress" placeholder="name@example.com" required>
+              <label for="emailAddress">Email Address</label>
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
+            <div class="form-floating">
+              <input type="number" class="form-control enter-next" id="employeeCode" placeholder="Employee Code">
+              <label for="employeeCode">Employee Code</label>
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
+            <div class="form-floating">
+              <input type="date" class="form-control enter-next" id="joiningDate" placeholder="Joining Date">
+              <label for="joiningDate">Joining Date</label>
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
+            <div class="form-floating">
+              <input type="text" class="form-control is-invalid enter-next" id="nationalId" placeholder="National ID" value="123">
+              <label for="nationalId">National ID</label>
+              <div class="invalid-feedback">Please enter a valid ID number.</div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6">
+            <div class="form-floating">
+              <input type="text" class="form-control is-valid enter-next" id="officialBranch" placeholder="Branch" value="Head Office">
+              <label for="officialBranch">Official Branch</label>
+              <div class="valid-feedback">Looks good.</div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 d-flex align-items-end">
+            <button type="submit" class="btn btn-primary btn-mobile">
+              <i class="bi bi-save me-1"></i> Save Employee
+            </button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section class="section-card p-4" id="comp-select">
+      <h2 class="section-title">2) Select Dropdown</h2>
+      <p class="section-subtitle">Accessible searchable custom dropdown with arrow navigation and Enter selection.</p>
+      <div class="row g-3 mt-1">
+        <div class="col-12 col-lg-6">
+          <div class="form-floating">
+            <select class="form-select enter-next" id="departmentSelect">
+              <option selected disabled value="">Choose department</option>
+              <option>Human Resources</option>
+              <option>Payroll & Finance</option>
+              <option>Operations</option>
+              <option>Engineering</option>
+            </select>
+            <label for="departmentSelect">Bootstrap Styled Select</label>
+          </div>
+        </div>
+        <div class="col-12 col-lg-6">
+          <label for="searchableDropdownInput" class="form-label">Searchable Dropdown</label>
+          <div class="dropdown" id="searchableDropdown">
+            <button class="btn btn-outline-primary dropdown-toggle w-100 text-start" type="button" id="searchableDropdownButton" data-bs-toggle="dropdown" aria-expanded="false">
+              Select Location
+            </button>
+            <ul class="dropdown-menu" aria-labelledby="searchableDropdownButton">
+              <li>
+                <input type="text" class="form-control mb-2" id="searchableDropdownInput" placeholder="Search location..." aria-label="Search location">
+              </li>
+              <li><button class="dropdown-item" type="button" role="option">Head Office</button></li>
+              <li><button class="dropdown-item" type="button" role="option">Plant A</button></li>
+              <li><button class="dropdown-item" type="button" role="option">Plant B</button></li>
+              <li><button class="dropdown-item" type="button" role="option">Remote Workforce</button></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card p-4" id="comp-multiselect">
+      <h2 class="section-title">3) Multi-Select Component</h2>
+      <p class="section-subtitle">Checkbox dropdown with inline search and selected values summary.</p>
+      <div class="row">
+        <div class="col-12 col-lg-6">
+          <label class="form-label" for="multiSelectButton">Applicable Allowances</label>
+          <div class="multi-select" id="multiSelect">
+            <button class="multi-select-display enter-next" type="button" id="multiSelectButton" aria-haspopup="true" aria-expanded="false">
+              <span id="multiSelectLabel">Select allowances</span>
+              <i class="bi bi-chevron-down"></i>
+            </button>
+            <div class="multi-select-menu" id="multiSelectMenu">
+              <input type="text" class="form-control" id="multiSelectSearch" placeholder="Search allowances..." aria-label="Search allowances">
+              <div class="multi-select-list" id="multiSelectList">
+                <div class="form-check">
+                  <input class="form-check-input multi-option" type="checkbox" value="Transport" id="allowanceTransport">
+                  <label class="form-check-label" for="allowanceTransport">Transport Allowance</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input multi-option" type="checkbox" value="Housing" id="allowanceHousing">
+                  <label class="form-check-label" for="allowanceHousing">Housing Allowance</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input multi-option" type="checkbox" value="Medical" id="allowanceMedical">
+                  <label class="form-check-label" for="allowanceMedical">Medical Reimbursement</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input multi-option" type="checkbox" value="Internet" id="allowanceInternet">
+                  <label class="form-check-label" for="allowanceInternet">Internet Support</label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card p-4" id="comp-buttons">
+      <h2 class="section-title">4) Buttons</h2>
+      <p class="section-subtitle">Primary, secondary, danger, icon buttons, and large touch-friendly mobile buttons.</p>
+      <div class="d-flex flex-wrap gap-2 mt-3">
+        <button class="btn btn-primary" type="button"><i class="bi bi-check2-circle me-1"></i>Primary</button>
+        <button class="btn btn-secondary" type="button"><i class="bi bi-filter-circle me-1"></i>Secondary</button>
+        <button class="btn btn-danger" type="button"><i class="bi bi-trash3 me-1"></i>Danger</button>
+        <button class="btn btn-outline-primary btn-icon" type="button" aria-label="Edit"><i class="bi bi-pencil-square"></i></button>
+        <button class="btn btn-primary btn-mobile px-4" type="button"><i class="bi bi-phone me-1"></i>Large Mobile Action</button>
+      </div>
+    </section>
+
+    <section class="section-card p-4" id="comp-cards">
+      <h2 class="section-title">5) Cards</h2>
+      <p class="section-subtitle">Dashboard metric cards and reusable form-section cards with subtle hover interaction.</p>
+      <div class="row g-3 mt-1">
+        <div class="col-12 col-sm-6 col-xl-3">
+          <div class="card-metric p-3">
+            <div class="text-secondary small">Total Employees</div>
+            <div class="h4 mb-0 mt-2">1,258</div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-xl-3">
+          <div class="card-metric p-3">
+            <div class="text-secondary small">Present Today</div>
+            <div class="h4 mb-0 mt-2">1,147</div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-xl-3">
+          <div class="card-metric p-3">
+            <div class="text-secondary small">Late Arrivals</div>
+            <div class="h4 mb-0 mt-2">42</div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-xl-3">
+          <div class="card-metric p-3">
+            <div class="text-secondary small">Pending Payroll</div>
+            <div class="h4 mb-0 mt-2">86</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card p-4" id="comp-tables">
+      <h2 class="section-title">6) Table Layout + 7) Status Badges</h2>
+      <p class="section-subtitle">Responsive sticky-header table with row hover and enterprise-ready status badges.</p>
+      <div class="table-wrap mt-3">
+        <table class="table table-hover align-middle mb-0">
+          <thead>
+            <tr>
+              <th scope="col">Employee</th>
+              <th scope="col">Department</th>
+              <th scope="col">Shift</th>
+              <th scope="col">Attendance</th>
+              <th scope="col">Profile Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Ayesha Khan</td>
+              <td>HR</td>
+              <td>General Shift</td>
+              <td><span class="status-badge status-present"><i class="bi bi-check-circle-fill"></i>Present</span></td>
+              <td><span class="status-badge status-active"><i class="bi bi-person-check-fill"></i>Active</span></td>
+            </tr>
+            <tr>
+              <td>Ravi Mehta</td>
+              <td>Payroll</td>
+              <td>Morning Shift</td>
+              <td><span class="status-badge status-late"><i class="bi bi-clock-fill"></i>Late</span></td>
+              <td><span class="status-badge status-active"><i class="bi bi-person-check-fill"></i>Active</span></td>
+            </tr>
+            <tr>
+              <td>Samina Ali</td>
+              <td>Engineering</td>
+              <td>General Shift</td>
+              <td><span class="status-badge status-absent"><i class="bi bi-x-circle-fill"></i>Absent</span></td>
+              <td><span class="status-badge status-inactive"><i class="bi bi-person-x-fill"></i>Inactive</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="d-flex flex-wrap gap-2 mt-3">
+        <span class="status-badge status-present">Present</span>
+        <span class="status-badge status-absent">Absent</span>
+        <span class="status-badge status-late">Late</span>
+        <span class="status-badge status-active">Active</span>
+        <span class="status-badge status-inactive">Inactive</span>
+      </div>
+    </section>
+
+    <section class="section-card p-4" id="comp-upload">
+      <h2 class="section-title">8) File Upload</h2>
+      <p class="section-subtitle">Drag & drop file area with browse fallback, file names, and quick preview list.</p>
+      <div class="row">
+        <div class="col-12 col-lg-8">
+          <label for="fileInput" class="form-label">Upload employee documents</label>
+          <div class="file-dropzone" id="dropzone" tabindex="0" role="button" aria-label="Drag and drop files or press Enter to browse files">
+            <i class="bi bi-cloud-upload fs-2 text-primary"></i>
+            <p class="mb-1 mt-2 fw-semibold">Drag & drop files here</p>
+            <p class="small text-secondary mb-0">or press Enter / click to browse</p>
+          </div>
+          <input type="file" class="d-none" id="fileInput" multiple>
+          <div id="filePreview" class="mt-2"></div>
+        </div>
+      </div>
+    </section>
+        </main>
+      </section>
+      <footer class="footer py-3 px-4"><small class="text-secondary">&copy; 2026 AHRM Suite. All rights reserved.</small></footer>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/master-nav.js"></script>
+  <script src="assets/js/master-layout.js"></script>
+  <script>
+    (function () {
+      const enterNextFields = Array.from(document.querySelectorAll(".enter-next"));
+      enterNextFields.forEach(function (field, index) {
+        field.addEventListener("keydown", function (event) {
+          if (event.key !== "Enter" || event.shiftKey) {
+            return;
+          }
+          if (field.tagName === "TEXTAREA") {
+            return;
+          }
+          event.preventDefault();
+          const nextField = enterNextFields[index + 1];
+          if (nextField) {
+            nextField.focus();
+          } else {
+            const form = field.closest("form");
+            if (form) {
+              form.requestSubmit();
+            }
+          }
+        });
+      });
+
+      const searchableDropdown = document.getElementById("searchableDropdown");
+      const searchableInput = document.getElementById("searchableDropdownInput");
+      const searchableBtn = document.getElementById("searchableDropdownButton");
+      const dropdownItems = Array.from(searchableDropdown.querySelectorAll(".dropdown-item"));
+      let activeIndex = -1;
+
+      searchableInput.addEventListener("input", function () {
+        const search = searchableInput.value.trim().toLowerCase();
+        activeIndex = -1;
+        dropdownItems.forEach(function (item) {
+          const visible = item.textContent.toLowerCase().includes(search);
+          item.parentElement.style.display = visible ? "" : "none";
+          item.setAttribute("aria-selected", "false");
+        });
+      });
+
+      searchableInput.addEventListener("keydown", function (event) {
+        const visibleItems = dropdownItems.filter(function (item) {
+          return item.parentElement.style.display !== "none";
+        });
+        if (!visibleItems.length) {
+          return;
+        }
+        if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+          event.preventDefault();
+          activeIndex = event.key === "ArrowDown"
+            ? (activeIndex + 1) % visibleItems.length
+            : (activeIndex - 1 + visibleItems.length) % visibleItems.length;
+          visibleItems.forEach(function (item, idx) {
+            item.setAttribute("aria-selected", idx === activeIndex ? "true" : "false");
+          });
+          visibleItems[activeIndex].focus();
+        }
+      });
+
+      dropdownItems.forEach(function (item) {
+        item.addEventListener("click", function () {
+          searchableBtn.textContent = item.textContent.trim();
+        });
+        item.addEventListener("keydown", function (event) {
+          if (event.key === "Enter") {
+            event.preventDefault();
+            item.click();
+            searchableBtn.focus();
+          }
+        });
+      });
+
+      const multiSelect = document.getElementById("multiSelect");
+      const multiSelectBtn = document.getElementById("multiSelectButton");
+      const multiSelectMenu = document.getElementById("multiSelectMenu");
+      const multiSelectSearch = document.getElementById("multiSelectSearch");
+      const multiSelectLabel = document.getElementById("multiSelectLabel");
+      const multiOptions = Array.from(document.querySelectorAll(".multi-option"));
+
+      function updateMultiSelectLabel() {
+        const selected = multiOptions.filter(function (option) { return option.checked; });
+        if (!selected.length) {
+          multiSelectLabel.textContent = "Select allowances";
+          return;
+        }
+        const names = selected.map(function (option) { return option.value; });
+        multiSelectLabel.textContent = names.join(", ");
+      }
+
+      function toggleMultiSelect(forceOpen) {
+        const shouldOpen = typeof forceOpen === "boolean" ? forceOpen : !multiSelectMenu.classList.contains("open");
+        multiSelectMenu.classList.toggle("open", shouldOpen);
+        multiSelectBtn.setAttribute("aria-expanded", String(shouldOpen));
+        if (shouldOpen) {
+          multiSelectSearch.focus();
+        }
+      }
+
+      multiSelectBtn.addEventListener("click", function () {
+        toggleMultiSelect();
+      });
+
+      multiSelectBtn.addEventListener("keydown", function (event) {
+        if (event.key === "ArrowDown" || event.key === "Enter") {
+          event.preventDefault();
+          toggleMultiSelect(true);
+        }
+      });
+
+      multiSelectSearch.addEventListener("input", function () {
+        const search = multiSelectSearch.value.trim().toLowerCase();
+        multiOptions.forEach(function (option) {
+          const wrapper = option.closest(".form-check");
+          const label = wrapper.textContent.toLowerCase();
+          wrapper.style.display = label.includes(search) ? "" : "none";
+        });
+      });
+
+      multiOptions.forEach(function (option) {
+        option.addEventListener("change", updateMultiSelectLabel);
+      });
+
+      document.addEventListener("click", function (event) {
+        if (!multiSelect.contains(event.target)) {
+          toggleMultiSelect(false);
+        }
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+          toggleMultiSelect(false);
+        }
+      });
+
+      const dropzone = document.getElementById("dropzone");
+      const fileInput = document.getElementById("fileInput");
+      const filePreview = document.getElementById("filePreview");
+
+      function renderFiles(files) {
+        Array.from(files).forEach(function (file) {
+          const item = document.createElement("div");
+          item.className = "file-preview-item";
+          item.innerHTML = '<span><i class="bi bi-file-earmark-text me-1"></i>' + file.name + '</span><small class="text-secondary">' + Math.ceil(file.size / 1024) + ' KB</small>';
+          filePreview.appendChild(item);
+        });
+      }
+
+      ["dragenter", "dragover"].forEach(function (eventName) {
+        dropzone.addEventListener(eventName, function (event) {
+          event.preventDefault();
+          dropzone.classList.add("dragover");
+        });
+      });
+
+      ["dragleave", "drop"].forEach(function (eventName) {
+        dropzone.addEventListener(eventName, function (event) {
+          event.preventDefault();
+          dropzone.classList.remove("dragover");
+        });
+      });
+
+      dropzone.addEventListener("drop", function (event) {
+        const files = event.dataTransfer.files;
+        renderFiles(files);
+      });
+
+      dropzone.addEventListener("click", function () {
+        fileInput.click();
+      });
+
+      dropzone.addEventListener("keydown", function (event) {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          fileInput.click();
+        }
+      });
+
+      fileInput.addEventListener("change", function () {
+        renderFiles(fileInput.files);
+      });
+
+      document.getElementById("hrmsForm").addEventListener("submit", function (event) {
+        event.preventDefault();
+      });
+    })();
+  </script>
+</body>
+</html>

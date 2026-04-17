@@ -1,0 +1,171 @@
+:root {
+  --hod-bg: #f4f7fc;
+  --hod-card-bg: #ffffff;
+  --hod-border: #dbe3f1;
+  --hod-title: #172b4d;
+  --hod-muted: #5e6c84;
+  --hod-primary: #3d74ff;
+  --hod-success: #1f9d6d;
+  --hod-warning: #d8a123;
+  --hod-danger: #d64545;
+  --hod-radius: 12px;
+}
+
+.page-wrapper {
+  background: var(--hod-bg);
+}
+
+.hod-card {
+  background: var(--hod-card-bg);
+  border: 1px solid var(--hod-border);
+  border-radius: var(--hod-radius);
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+}
+
+.hod-title {
+  color: var(--hod-title);
+  font-weight: 700;
+}
+
+.hod-subtitle {
+  color: var(--hod-muted);
+}
+
+.summary-card {
+  border: 1px solid var(--hod-border);
+  border-radius: var(--hod-radius);
+  background: #fff;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
+  transition: all 0.2s ease;
+  height: 100%;
+}
+
+.summary-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.1);
+}
+
+.summary-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+}
+
+.summary-icon.total { background: #e6efff; color: #2f5ed7; }
+.summary-icon.present { background: #daf7eb; color: #12784f; }
+.summary-icon.absent { background: #ffe0e3; color: #b3262e; }
+.summary-icon.late { background: #fff2cf; color: #8f6200; }
+
+.summary-label {
+  color: var(--hod-muted);
+  font-size: 0.88rem;
+  margin-bottom: 0.2rem;
+}
+
+.summary-value {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.45rem;
+}
+
+.approval-item {
+  border: 1px solid var(--hod-border);
+  border-radius: 10px;
+  background: #fff;
+  padding: 0.8rem;
+  transition: all 0.2s ease;
+}
+
+.approval-item:hover {
+  background: #f8fbff;
+  border-color: #b8c8ec;
+}
+
+.approval-meta {
+  font-size: 0.85rem;
+  color: var(--hod-muted);
+}
+
+.action-btn {
+  min-height: 40px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.alert-item {
+  border: 1px solid var(--hod-border);
+  border-radius: 10px;
+  background: #fff;
+  padding: 0.75rem 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.table-shell {
+  border: 1px solid var(--hod-border);
+  border-radius: var(--hod-radius);
+  overflow: auto;
+  background: #fff;
+}
+
+.table thead th {
+  position: sticky;
+  top: 0;
+  background: #eef3fb;
+  z-index: 1;
+  white-space: nowrap;
+}
+
+.table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.table tbody tr:hover {
+  background: rgba(61, 116, 255, 0.05);
+}
+
+.status-badge {
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.35rem 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.status-present { background: #d6f6e8; color: #0f5132; }
+.status-absent { background: #ffdadd; color: #842029; }
+.status-late { background: #fff1cc; color: #664d03; }
+
+.quick-btn {
+  min-height: 52px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.focusable:focus-visible,
+.btn:focus-visible,
+.approval-item:focus-visible {
+  outline: 0;
+  border-color: var(--hod-primary) !important;
+  box-shadow: 0 0 0 0.25rem rgba(61, 116, 255, 0.2);
+}
+
+#weeklyTrend {
+  width: 100%;
+  height: 220px;
+}
+
+@media (max-width: 767.98px) {
+  .quick-btn,
+  .action-btn {
+    width: 100%;
+  }
+}

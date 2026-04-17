@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attendance Regularization - AHRM Suite</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/layout.css" rel="stylesheet">
+  <link href="assets/css/attendance-regularization.css" rel="stylesheet">
+</head>
+<body>
+  <div class="layout-shell">
+    <aside class="sidebar" id="sidebar">
+      <a href="index.html" class="sidebar-brand text-decoration-none text-reset">
+        <span class="brand-icon"><i class="bi bi-building"></i></span>
+        <span class="brand-text">AHRM Suite</span>
+      </a>
+      <nav class="sidebar-menu" id="ahrmMasterNav" aria-label="Primary navigation"></nav>
+    </aside>
+
+    <main class="layout-main">
+      <header class="topbar">
+        <nav class="navbar navbar-expand px-3">
+          <button class="btn btn-outline-secondary me-2" id="sidebarToggle" type="button" aria-label="Toggle sidebar"><i class="bi bi-list"></i></button>
+          <div class="input-group search-box d-none d-md-flex">
+            <span class="input-group-text bg-body border-end-0"><i class="bi bi-search"></i></span>
+            <input type="search" class="form-control border-start-0" placeholder="Search regularization requests...">
+          </div>
+          <div class="ms-auto d-flex align-items-center gap-2">
+            <button class="btn btn-outline-secondary" id="themeToggle" type="button" aria-label="Toggle theme"><i class="bi bi-moon-stars"></i></button>
+          </div>
+        </nav>
+      </header>
+
+      <section class="page-wrapper">
+        <div class="page-header mb-3">
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div>
+              <h1 class="h4 mb-1">Attendance Regularization</h1>
+              <p class="mb-0 text-secondary">Review and manage attendance correction requests from employees.</p>
+            </div>
+            <button type="button" class="btn btn-primary focusable" id="addRegularizationBtn">
+              <i class="bi bi-plus-lg me-1"></i>Add Regularization Request
+            </button>
+          </div>
+        </div>
+
+        <section class="ar-card p-3 mb-3" aria-labelledby="filterTitle">
+          <h2 class="h6 mb-3" id="filterTitle">Filters</h2>
+          <form id="regularizationFilters">
+            <div class="row g-2 align-items-end">
+              <div class="col-12 col-md-6 col-lg-2">
+                <label class="filter-label" for="fromDate">From</label>
+                <input id="fromDate" type="date" class="form-control focusable">
+              </div>
+              <div class="col-12 col-md-6 col-lg-2">
+                <label class="filter-label" for="toDate">To</label>
+                <input id="toDate" type="date" class="form-control focusable">
+              </div>
+              <div class="col-12 col-md-6 col-lg-2">
+                <label class="filter-label" for="companyFilter">Company</label>
+                <select id="companyFilter" class="form-select focusable"><option value="">All Companies</option><option>AHRM Technologies</option><option>AHRM Services</option></select>
+              </div>
+              <div class="col-12 col-md-6 col-lg-2">
+                <label class="filter-label" for="branchFilter">Branch</label>
+                <select id="branchFilter" class="form-select focusable"><option value="">All Branches</option><option>Head Office</option><option>Pune Branch</option></select>
+              </div>
+              <div class="col-12 col-md-6 col-lg-2">
+                <label class="filter-label" for="departmentFilter">Department</label>
+                <select id="departmentFilter" class="form-select focusable"><option value="">All Departments</option><option>HR Operations</option><option>Payroll</option><option>Engineering</option></select>
+              </div>
+              <div class="col-12 col-md-6 col-lg-2">
+                <label class="filter-label" for="statusFilter">Status</label>
+                <select id="statusFilter" class="form-select focusable"><option value="">All</option><option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Rejected</option></select>
+              </div>
+              <div class="col-12 col-lg-4">
+                <label class="filter-label" for="searchFilter">Search (Employee Name)</label>
+                <input id="searchFilter" type="search" class="form-control focusable" placeholder="Type employee name...">
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <section class="ar-card p-3" aria-labelledby="tableTitle">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="h6 mb-0" id="tableTitle">Regularization Requests</h2>
+            <small class="text-secondary">Pending requests are highlighted</small>
+          </div>
+          <div class="table-shell">
+            <table class="table table-compact align-middle mb-0">
+              <thead>
+                <tr>
+                  <th>Employee Name</th>
+                  <th>Date</th>
+                  <th>Current Status</th>
+                  <th>Requested Status</th>
+                  <th>Old Punch In</th>
+                  <th>Old Punch Out</th>
+                  <th>Requested Punch In</th>
+                  <th>Requested Punch Out</th>
+                  <th>Reason</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="regularizationRows">
+                <tr class="regularization-row is-pending" data-status="pending" data-name="Arjun Patel">
+                  <td>Arjun Patel</td><td>2026-04-15</td><td>Absent</td><td>Present</td><td>--</td><td>--</td><td>09:05 AM</td><td>06:04 PM</td><td>Biometric sync issue</td><td><span class="status-badge status-pending">Pending</span></td>
+                  <td><div class="d-flex gap-1"><button class="btn btn-sm btn-outline-primary focusable view-btn" type="button">View</button><button class="btn btn-sm btn-success focusable approve-btn" type="button">Approve</button><button class="btn btn-sm btn-outline-danger focusable reject-btn" type="button">Reject</button></div></td>
+                </tr>
+                <tr class="regularization-row" data-status="approved" data-name="Samina Ali">
+                  <td>Samina Ali</td><td>2026-04-14</td><td>Late</td><td>Present</td><td>09:29 AM</td><td>06:05 PM</td><td>09:04 AM</td><td>06:05 PM</td><td>Manager-approved meeting entry</td><td><span class="status-badge status-approved">Approved</span></td>
+                  <td><div class="d-flex gap-1"><button class="btn btn-sm btn-outline-primary focusable view-btn" type="button">View</button><button class="btn btn-sm btn-success focusable approve-btn" type="button">Approve</button><button class="btn btn-sm btn-outline-danger focusable reject-btn" type="button">Reject</button></div></td>
+                </tr>
+                <tr class="regularization-row" data-status="rejected" data-name="Neha Gupta">
+                  <td>Neha Gupta</td><td>2026-04-12</td><td>Absent</td><td>Leave</td><td>--</td><td>--</td><td>--</td><td>--</td><td>Late leave request submission</td><td><span class="status-badge status-rejected">Rejected</span></td>
+                  <td><div class="d-flex gap-1"><button class="btn btn-sm btn-outline-primary focusable view-btn" type="button">View</button><button class="btn btn-sm btn-success focusable approve-btn" type="button">Approve</button><button class="btn btn-sm btn-outline-danger focusable reject-btn" type="button">Reject</button></div></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <div class="modal fade" id="addRegularizationModal" tabindex="-1" aria-labelledby="addRegularizationModalLabel" aria-hidden="true">
+          <div class="modal-dialog modal-lg modal-dialog-scrollable modal-fullscreen-sm-down">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h2 class="modal-title h5 mb-0" id="addRegularizationModalLabel">Add Regularization Request</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+              <div class="modal-body">
+                <form id="addRegularizationForm" novalidate>
+                  <div class="row g-2">
+                    <div class="col-12 col-md-6">
+                      <label class="filter-label" for="arEmpName">Employee Name</label>
+                      <input id="arEmpName" class="form-control focusable" list="arEmployeeList" placeholder="Type employee name...">
+                      <datalist id="arEmployeeList"></datalist>
+                    </div>
+                    <div class="col-12 col-md-6">
+                      <label class="filter-label" for="arDate">Date</label>
+                      <input id="arDate" type="date" class="form-control focusable">
+                    </div>
+                    <div class="col-12 col-md-4">
+                      <label class="filter-label" for="arCurrentStatus">Current Status</label>
+                      <select id="arCurrentStatus" class="form-select focusable">
+                        <option value="Present">Present</option>
+                        <option value="Late">Late</option>
+                        <option value="Absent">Absent</option>
+                      </select>
+                    </div>
+                    <div class="col-12 col-md-4">
+                      <label class="filter-label" for="arRequestedStatus">Requested Status</label>
+                      <select id="arRequestedStatus" class="form-select focusable">
+                        <option value="Present">Present</option>
+                        <option value="Late">Late</option>
+                        <option value="Absent">Absent</option>
+                        <option value="Leave">Leave</option>
+                      </select>
+                    </div>
+                    <div class="col-12 col-md-4">
+                      <label class="filter-label" for="arOldIn">Old Punch In</label>
+                      <input id="arOldIn" type="time" class="form-control focusable">
+                    </div>
+                    <div class="col-12 col-md-4">
+                      <label class="filter-label" for="arOldOut">Old Punch Out</label>
+                      <input id="arOldOut" type="time" class="form-control focusable">
+                    </div>
+                    <div class="col-12 col-md-4">
+                      <label class="filter-label" for="arReqIn">Requested Punch In</label>
+                      <input id="arReqIn" type="time" class="form-control focusable">
+                    </div>
+                    <div class="col-12 col-md-4">
+                      <label class="filter-label" for="arReqOut">Requested Punch Out</label>
+                      <input id="arReqOut" type="time" class="form-control focusable">
+                    </div>
+                    <div class="col-12">
+                      <label class="filter-label" for="arReason">Reason</label>
+                      <textarea id="arReason" class="form-control focusable" rows="3" placeholder="Enter reason for regularization request..."></textarea>
+                    </div>
+                  </div>
+                  <div class="d-flex justify-content-end gap-2 mt-3">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Submit Request</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal fade" id="viewDetailsModal" tabindex="-1" aria-labelledby="viewDetailsModalLabel" aria-hidden="true">
+          <div class="modal-dialog modal-lg modal-dialog-scrollable modal-fullscreen-sm-down">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h2 class="modal-title h5 mb-0" id="viewDetailsModalLabel">Regularization Request Details</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+              <div class="modal-body">
+                <div class="compare-card mb-3">
+                  <h3 class="compare-title">Employee Details</h3>
+                  <div class="compare-grid">
+                    <div><span class="detail-label">Employee Name</span><span class="detail-value" id="vEmployeeName">-</span></div>
+                    <div><span class="detail-label">Submission Date</span><span class="detail-value" id="vSubmissionDate">-</span></div>
+                  </div>
+                </div>
+                <div class="compare-card mb-3">
+                  <h3 class="compare-title">Old Attendance Data</h3>
+                  <div class="compare-grid">
+                    <div><span class="detail-label">Current Status</span><span class="detail-value" id="vCurrentStatus">-</span></div>
+                    <div><span class="detail-label">Old Punch In</span><span class="detail-value" id="vOldIn">-</span></div>
+                    <div><span class="detail-label">Old Punch Out</span><span class="detail-value" id="vOldOut">-</span></div>
+                  </div>
+                </div>
+                <div class="compare-card mb-3">
+                  <h3 class="compare-title">Requested Attendance Data</h3>
+                  <div class="compare-grid">
+                    <div><span class="detail-label">Requested Status</span><span class="detail-value" id="vRequestedStatus">-</span></div>
+                    <div><span class="detail-label">Requested Punch In</span><span class="detail-value" id="vRequestedIn">-</span></div>
+                    <div><span class="detail-label">Requested Punch Out</span><span class="detail-value" id="vRequestedOut">-</span></div>
+                  </div>
+                </div>
+                <div class="compare-card">
+                  <h3 class="compare-title">Reason</h3>
+                  <div class="detail-value" id="vReason">-</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal fade" id="approvalModal" tabindex="-1" aria-labelledby="approvalModalLabel" aria-hidden="true">
+          <div class="modal-dialog modal-lg modal-dialog-scrollable modal-fullscreen-sm-down">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h2 class="modal-title h5 mb-0" id="approvalModalLabel">Approve / Reject Request</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+              <div class="modal-body">
+                <form id="approvalForm">
+                  <div class="row g-2">
+                    <div class="col-12 col-md-6">
+                      <label class="filter-label" for="aPunchIn">Punch In</label>
+                      <input id="aPunchIn" type="time" class="form-control">
+                    </div>
+                    <div class="col-12 col-md-6">
+                      <label class="filter-label" for="aPunchOut">Punch Out</label>
+                      <input id="aPunchOut" type="time" class="form-control">
+                    </div>
+                    <div class="col-12 col-md-6">
+                      <label class="filter-label" for="aStatus">Status</label>
+                      <select id="aStatus" class="form-select">
+                        <option>Present</option>
+                        <option>Absent</option>
+                        <option>Leave</option>
+                        <option>Late</option>
+                      </select>
+                    </div>
+                    <div class="col-12 col-md-6">
+                      <label class="filter-label" for="aRemarks">Remarks</label>
+                      <input id="aRemarks" class="form-control" placeholder="Reviewer remarks">
+                    </div>
+                  </div>
+                  <div class="d-flex justify-content-end gap-2 mt-3">
+                    <button type="button" class="btn btn-outline-danger" id="modalRejectBtn">Reject</button>
+                    <button type="submit" class="btn btn-success">Approve</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer py-3 px-4"><small class="text-secondary">&copy; 2026 AHRM Suite. All rights reserved.</small></footer>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/master-nav.js"></script>
+  <script src="assets/js/master-layout.js"></script>
+  <script>
+    (function () {
+      var rows = Array.prototype.slice.call(document.querySelectorAll(".regularization-row"));
+      var searchFilter = document.getElementById("searchFilter");
+      var statusFilter = document.getElementById("statusFilter");
+      var viewModal = new bootstrap.Modal(document.getElementById("viewDetailsModal"));
+      var approvalModal = new bootstrap.Modal(document.getElementById("approvalModal"));
+      var approvalForm = document.getElementById("approvalForm");
+      var addBtn = document.getElementById("addRegularizationBtn");
+      var addModal = new bootstrap.Modal(document.getElementById("addRegularizationModal"));
+      var addForm = document.getElementById("addRegularizationForm");
+      var arEmpName = document.getElementById("arEmpName");
+      var arEmployeeList = document.getElementById("arEmployeeList");
+      var arDate = document.getElementById("arDate");
+      var arCurrentStatus = document.getElementById("arCurrentStatus");
+      var arRequestedStatus = document.getElementById("arRequestedStatus");
+      var arOldIn = document.getElementById("arOldIn");
+      var arOldOut = document.getElementById("arOldOut");
+      var arReqIn = document.getElementById("arReqIn");
+      var arReqOut = document.getElementById("arReqOut");
+      var arReason = document.getElementById("arReason");
+
+      var requests = {
+        "Arjun Patel|2026-04-15": { submissionDate: "2026-04-16", currentStatus: "Absent", requestedStatus: "Present", oldIn: "--", oldOut: "--", requestedIn: "09:05 AM", requestedOut: "06:04 PM", reason: "Biometric sync issue" },
+        "Samina Ali|2026-04-14": { submissionDate: "2026-04-15", currentStatus: "Late", requestedStatus: "Present", oldIn: "09:29 AM", oldOut: "06:05 PM", requestedIn: "09:04 AM", requestedOut: "06:05 PM", reason: "Manager-approved meeting entry" },
+        "Neha Gupta|2026-04-12": { submissionDate: "2026-04-13", currentStatus: "Absent", requestedStatus: "Leave", oldIn: "--", oldOut: "--", requestedIn: "--", requestedOut: "--", reason: "Late leave request submission" }
+      };
+
+      function time24ToLabel(time24) {
+        if (!time24) return "--";
+        var parts = String(time24).split(":");
+        var h = Number(parts[0]);
+        var m = parts[1];
+        var ampm = h >= 12 ? "PM" : "AM";
+        var hour12 = h % 12;
+        if (hour12 === 0) hour12 = 12;
+        return String(hour12).padStart(2, "0") + ":" + m + " " + ampm;
+      }
+
+      function refreshEmployeeDatalist() {
+        var names = [];
+        rows.forEach(function (row) {
+          names.push(row.children[0].textContent.trim());
+        });
+        // unique
+        var uniq = {};
+        names.forEach(function (n) { uniq[n] = true; });
+
+        arEmployeeList.innerHTML = "";
+        Object.keys(uniq).forEach(function (name) {
+          var opt = document.createElement("option");
+          opt.value = name;
+          arEmployeeList.appendChild(opt);
+        });
+      }
+
+      var todayIso = new Date().toISOString().split("T")[0];
+      if (arDate) arDate.value = todayIso;
+      refreshEmployeeDatalist();
+
+      function applyFilters() {
+        var status = statusFilter.value;
+        var keyword = searchFilter.value.trim().toLowerCase();
+        rows.forEach(function (row) {
+          var name = row.getAttribute("data-name").toLowerCase();
+          var rowStatus = row.getAttribute("data-status");
+          var visible = (!status || rowStatus === status) && (!keyword || name.indexOf(keyword) > -1);
+          row.style.display = visible ? "" : "none";
+        });
+      }
+
+      function getRequestFromRow(row) {
+        var key = row.children[0].textContent.trim() + "|" + row.children[1].textContent.trim();
+        return requests[key];
+      }
+
+      function openView(row) {
+        var req = getRequestFromRow(row);
+        if (!req) return;
+        document.getElementById("vEmployeeName").textContent = row.children[0].textContent.trim();
+        document.getElementById("vSubmissionDate").textContent = req.submissionDate;
+        document.getElementById("vCurrentStatus").textContent = req.currentStatus;
+        document.getElementById("vOldIn").textContent = req.oldIn;
+        document.getElementById("vOldOut").textContent = req.oldOut;
+        document.getElementById("vRequestedStatus").textContent = req.requestedStatus;
+        document.getElementById("vRequestedIn").textContent = req.requestedIn;
+        document.getElementById("vRequestedOut").textContent = req.requestedOut;
+        document.getElementById("vReason").textContent = req.reason;
+        viewModal.show();
+      }
+
+      function openApproval(row) {
+        var req = getRequestFromRow(row);
+        if (!req) return;
+        document.getElementById("aPunchIn").value = req.requestedIn === "--" ? "" : toTimeValue(req.requestedIn);
+        document.getElementById("aPunchOut").value = req.requestedOut === "--" ? "" : toTimeValue(req.requestedOut);
+        document.getElementById("aStatus").value = req.requestedStatus;
+        document.getElementById("aRemarks").value = "";
+        approvalForm.setAttribute("data-row-name", row.children[0].textContent.trim());
+        approvalForm.setAttribute("data-row-date", row.children[1].textContent.trim());
+        approvalModal.show();
+      }
+
+      function toTimeValue(label) {
+        var parts = label.split(" ");
+        var hm = parts[0].split(":");
+        var h = Number(hm[0]);
+        var m = hm[1];
+        if (parts[1] === "PM" && h !== 12) h += 12;
+        if (parts[1] === "AM" && h === 12) h = 0;
+        return String(h).padStart(2, "0") + ":" + m;
+      }
+
+      function attachRowEvents(row) {
+        var viewBtn = row.querySelector(".view-btn");
+        var approveBtn = row.querySelector(".approve-btn");
+        var rejectBtn = row.querySelector(".reject-btn");
+
+        if (viewBtn) viewBtn.addEventListener("click", function () { openView(row); });
+        if (approveBtn) approveBtn.addEventListener("click", function () { openApproval(row); });
+        if (rejectBtn) {
+          rejectBtn.addEventListener("click", function () {
+            row.setAttribute("data-status", "rejected");
+            row.classList.remove("is-pending");
+            var badge = row.querySelector(".status-badge");
+            if (badge) {
+              badge.className = "status-badge status-rejected";
+              badge.textContent = "Rejected";
+            }
+          });
+        }
+      }
+
+      rows.forEach(attachRowEvents);
+
+      if (addBtn && addModal) {
+        addBtn.addEventListener("click", function () {
+          refreshEmployeeDatalist();
+          addModal.show();
+        });
+      }
+
+      addForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        var empName = String(arEmpName.value || "").trim();
+        var date = String(arDate.value || "").trim();
+        if (!empName || !date) return;
+
+        var key = empName + "|" + date;
+
+        var oldIn = arOldIn.value ? time24ToLabel(arOldIn.value) : "--";
+        var oldOut = arOldOut.value ? time24ToLabel(arOldOut.value) : "--";
+        var reqIn = arReqIn.value ? time24ToLabel(arReqIn.value) : "--";
+        var reqOut = arReqOut.value ? time24ToLabel(arReqOut.value) : "--";
+
+        requests[key] = {
+          submissionDate: todayIso,
+          currentStatus: arCurrentStatus.value,
+          requestedStatus: arRequestedStatus.value,
+          oldIn: oldIn,
+          oldOut: oldOut,
+          requestedIn: reqIn,
+          requestedOut: reqOut,
+          reason: String(arReason.value || "").trim() || "--"
+        };
+
+        var requestedLabel = arRequestedStatus.value;
+        var badgeText = "Pending";
+
+        var newRow = document.createElement("tr");
+        newRow.className = "regularization-row is-pending";
+        newRow.setAttribute("data-status", "pending");
+        newRow.setAttribute("data-name", empName);
+        newRow.innerHTML =
+          "<td>" + empName + "</td>" +
+          "<td>" + date + "</td>" +
+          "<td>" + requests[key].currentStatus + "</td>" +
+          "<td>" + requests[key].requestedStatus + "</td>" +
+          "<td>" + oldIn + "</td>" +
+          "<td>" + oldOut + "</td>" +
+          "<td>" + reqIn + "</td>" +
+          "<td>" + reqOut + "</td>" +
+          "<td>" + requests[key].reason + "</td>" +
+          "<td><span class=\"status-badge status-pending\">" + badgeText + "</span></td>" +
+          "<td>" +
+          "<div class=\"d-flex gap-1\">" +
+          "<button class=\"btn btn-sm btn-outline-primary focusable view-btn\" type=\"button\">View</button>" +
+          "<button class=\"btn btn-sm btn-success focusable approve-btn\" type=\"button\">Approve</button>" +
+          "<button class=\"btn btn-sm btn-outline-danger focusable reject-btn\" type=\"button\">Reject</button>" +
+          "</div>" +
+          "</td>";
+
+        var tbody = document.getElementById("regularizationRows");
+        if (tbody) tbody.prepend(newRow);
+
+        rows.push(newRow);
+        attachRowEvents(newRow);
+        applyFilters();
+
+        addModal.hide();
+      });
+
+      document.getElementById("modalRejectBtn").addEventListener("click", function () {
+        var rowName = approvalForm.getAttribute("data-row-name");
+        var rowDate = approvalForm.getAttribute("data-row-date");
+        rows.forEach(function (row) {
+          if (row.children[0].textContent.trim() === rowName && row.children[1].textContent.trim() === rowDate) {
+            row.setAttribute("data-status", "rejected");
+            row.classList.remove("is-pending");
+            row.querySelector(".status-badge").className = "status-badge status-rejected";
+            row.querySelector(".status-badge").textContent = "Rejected";
+          }
+        });
+        approvalModal.hide();
+      });
+
+      approvalForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var rowName = approvalForm.getAttribute("data-row-name");
+        var rowDate = approvalForm.getAttribute("data-row-date");
+        rows.forEach(function (row) {
+          if (row.children[0].textContent.trim() === rowName && row.children[1].textContent.trim() === rowDate) {
+            row.setAttribute("data-status", "approved");
+            row.classList.remove("is-pending");
+            row.querySelector(".status-badge").className = "status-badge status-approved";
+            row.querySelector(".status-badge").textContent = "Approved";
+          }
+        });
+        approvalModal.hide();
+      });
+
+      searchFilter.addEventListener("input", applyFilters);
+      statusFilter.addEventListener("change", applyFilters);
+      statusFilter.addEventListener("keydown", function (event) {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          applyFilters();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

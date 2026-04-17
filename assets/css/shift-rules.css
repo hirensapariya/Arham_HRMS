@@ -1,0 +1,90 @@
+:root {
+  --sr-bg: #f4f7fc;
+  --sr-card: #ffffff;
+  --sr-border: #dbe3f1;
+  --sr-primary: #3d74ff;
+  --sr-radius: 12px;
+}
+
+.page-wrapper { background: var(--sr-bg); }
+
+.sr-card {
+  background: var(--sr-card);
+  border: 1px solid var(--sr-border);
+  border-radius: var(--sr-radius);
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+}
+
+.section-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.rule-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #5e6c84;
+  margin-bottom: 0.3rem;
+}
+
+.chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip-check {
+  position: absolute;
+  opacity: 0;
+}
+
+.chip {
+  border: 1px solid var(--sr-border);
+  border-radius: 999px;
+  padding: 0.4rem 0.7rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.18s ease;
+  background: #fff;
+}
+
+.chip-check:checked + .chip {
+  border-color: var(--sr-primary);
+  background: rgba(61, 116, 255, 0.12);
+  color: #1f4fcc;
+}
+
+.day-time-table thead th {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  background: #eef3fb;
+  white-space: nowrap;
+}
+
+.day-time-table td {
+  vertical-align: middle;
+}
+
+.focusable:focus-visible,
+.form-control:focus-visible,
+.form-select:focus-visible,
+.btn:focus-visible,
+.form-check-input:focus-visible,
+.chip-check:focus-visible + .chip {
+  outline: 0;
+  border-color: var(--sr-primary) !important;
+  box-shadow: 0 0 0 0.24rem rgba(61, 116, 255, 0.2);
+}
+
+@media (max-width: 767.98px) {
+  .btn-mobile-full {
+    width: 100%;
+  }
+}
+

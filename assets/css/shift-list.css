@@ -1,0 +1,82 @@
+:root {
+  --sl-bg: #f4f7fc;
+  --sl-card: #ffffff;
+  --sl-border: #dbe3f1;
+  --sl-primary: #3d74ff;
+  --sl-radius: 12px;
+}
+
+.page-wrapper { background: var(--sl-bg); }
+
+.sl-card {
+  background: var(--sl-card);
+  border: 1px solid var(--sl-border);
+  border-radius: var(--sl-radius);
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+}
+
+.table-shell {
+  border: 1px solid var(--sl-border);
+  border-radius: var(--sl-radius);
+  background: #fff;
+  overflow: auto;
+}
+
+.table thead th {
+  background: #eef3fb;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.shift-row {
+  transition: background 0.18s ease;
+}
+
+.shift-row:hover {
+  background: rgba(61, 116, 255, 0.06);
+}
+
+.status-badge {
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.3rem 0.62rem;
+  display: inline-flex;
+  align-items: center;
+}
+
+.status-active { color: #0f5132; background: #d6f6e8; }
+.status-inactive { color: #495057; background: #e9ecef; }
+
+.section-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.focusable:focus-visible,
+.form-control:focus-visible,
+.form-select:focus-visible,
+.btn:focus-visible,
+.form-check-input:focus-visible,
+.shift-row:focus-visible {
+  outline: 0;
+  border-color: var(--sl-primary) !important;
+  box-shadow: 0 0 0 0.24rem rgba(61, 116, 255, 0.2);
+}
+
+.modal-content {
+  border-radius: 12px;
+  border: 1px solid var(--sl-border);
+}
+
+@media (max-width: 767.98px) {
+  .btn-mobile-full {
+    width: 100%;
+  }
+}
+

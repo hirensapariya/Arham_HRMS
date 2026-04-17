@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bulk Attendance - AHRM Suite</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/layout.css" rel="stylesheet">
+  <link href="assets/css/bulk-attendance.css" rel="stylesheet">
+</head>
+<body>
+  <div class="layout-shell">
+    <aside class="sidebar" id="sidebar">
+      <a href="index.html" class="sidebar-brand text-decoration-none text-reset">
+        <span class="brand-icon"><i class="bi bi-building"></i></span>
+        <span class="brand-text">AHRM Suite</span>
+      </a>
+      <nav class="sidebar-menu" id="ahrmMasterNav" aria-label="Primary navigation"></nav>
+    </aside>
+
+    <main class="layout-main">
+      <header class="topbar">
+        <nav class="navbar navbar-expand px-3">
+          <button class="btn btn-outline-secondary me-2" id="sidebarToggle" type="button" aria-label="Toggle sidebar"><i class="bi bi-list"></i></button>
+          <div class="input-group search-box d-none d-md-flex">
+            <span class="input-group-text bg-body border-end-0"><i class="bi bi-search"></i></span>
+            <input type="search" class="form-control border-start-0" placeholder="Search employees...">
+          </div>
+          <div class="ms-auto d-flex align-items-center gap-2">
+            <button class="btn btn-outline-secondary" id="themeToggle" type="button" aria-label="Toggle theme"><i class="bi bi-moon-stars"></i></button>
+          </div>
+        </nav>
+      </header>
+
+      <section class="page-wrapper">
+        <div class="page-header mb-3">
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div>
+              <h1 class="h4 mb-1">Bulk Attendance</h1>
+              <p class="mb-0 text-secondary">Apply attendance for multiple employees at once.</p>
+            </div>
+            <span class="preview-pill" id="selectedCountPill"><i class="bi bi-check2-circle me-1"></i>0 selected</span>
+          </div>
+        </div>
+
+        <section class="ba-card p-3 mb-3">
+          <h2 class="h6 mb-3">Employee Selection</h2>
+          <div class="row g-2">
+            <div class="col-12 col-md-4">
+              <label class="filter-label" for="companySelect">Company</label>
+              <select id="companySelect" class="form-select focusable">
+                <option value="">All Companies</option>
+                <option value="ahrm-tech">AHRM Technologies</option>
+                <option value="ahrm-services">AHRM Services</option>
+              </select>
+            </div>
+            <div class="col-12 col-md-4">
+              <label class="filter-label" for="branchSelect">Branch</label>
+              <select id="branchSelect" class="form-select focusable">
+                <option value="">All Branches</option>
+                <option value="head">Head Office</option>
+                <option value="pune">Pune Branch</option>
+                <option value="mumbai">Mumbai Branch</option>
+              </select>
+            </div>
+            <div class="col-12 col-md-4">
+              <label class="filter-label" for="deptSelect">Department</label>
+              <select id="deptSelect" class="form-select focusable">
+                <option value="">All Departments</option>
+                <option value="hr">HR Operations</option>
+                <option value="payroll">Payroll</option>
+                <option value="eng">Engineering</option>
+                <option value="admin">Admin</option>
+              </select>
+            </div>
+
+            <div class="col-12 mt-2">
+              <label class="filter-label" for="employeeSearchBtn">Employees</label>
+              <div class="emp-multiselect">
+                <button type="button" id="employeeDropdownBtn" class="btn btn-outline-primary w-100 focusable" aria-haspopup="true" aria-expanded="false">
+                  <span class="d-flex align-items-center justify-content-between w-100">
+                    <span><i class="bi bi-people me-1"></i>Select Employees</span>
+                    <span class="badge text-bg-primary" id="employeeSelectedCountBadge">0</span>
+                  </span>
+                </button>
+
+                <div class="emp-menu" id="employeeDropdownMenu" role="dialog" aria-label="Employee selection">
+                  <div class="p-2">
+                    <div class="form-check mb-2">
+                      <input class="form-check-input focusable" type="checkbox" id="employeeSelectAll" />
+                      <label class="form-check-label" for="employeeSelectAll">Select All</label>
+                    </div>
+
+                    <div class="mb-2">
+                      <input type="search" class="form-control focusable" id="employeeSearch" placeholder="Search employees...">
+                    </div>
+
+                    <div class="emp-list" id="employeeList" role="listbox" aria-multiselectable="true" tabindex="-1"></div>
+                    <div class="small text-secondary mt-2" id="employeeListHint"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ba-card p-3 mb-3">
+          <h2 class="h6 mb-3">Date Selection</h2>
+          <div class="row g-2">
+            <div class="col-12">
+              <div class="btn-group w-100" role="group" aria-label="Date mode">
+                <input type="radio" class="btn-check" name="dateMode" id="modeSingle" autocomplete="off" checked>
+                <label class="btn btn-outline-secondary w-50 focusable" for="modeSingle">Single</label>
+
+                <input type="radio" class="btn-check" name="dateMode" id="modeRange" autocomplete="off">
+                <label class="btn btn-outline-secondary w-50 focusable" for="modeRange">Range</label>
+              </div>
+            </div>
+
+            <div class="col-12 time-only show" id="singleDateWrap">
+              <label class="filter-label" for="singleDate">Date</label>
+              <input id="singleDate" type="date" class="form-control focusable">
+            </div>
+
+            <div class="col-12 time-only" id="rangeDateWrap">
+              <div class="row g-2">
+                <div class="col-12 col-md-6">
+                  <label class="filter-label" for="fromDate">From</label>
+                  <input id="fromDate" type="date" class="form-control focusable">
+                </div>
+                <div class="col-12 col-md-6">
+                  <label class="filter-label" for="toDate">To</label>
+                  <input id="toDate" type="date" class="form-control focusable">
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ba-card p-3 mb-3">
+          <h2 class="h6 mb-3">Attendance Action</h2>
+          <div class="row g-2" role="radiogroup" aria-label="Attendance status">
+              <div class="col-12 col-md-4">
+              <input class="btn-check" type="radio" name="attStatus" id="statusPresent" value="present" autocomplete="off">
+              <label class="radio-card w-100" for="statusPresent" tabindex="0">Present</label>
+            </div>
+            <div class="col-12 col-md-4">
+              <input class="btn-check" type="radio" name="attStatus" id="statusAbsent" value="absent" autocomplete="off">
+              <label class="radio-card w-100" for="statusAbsent" tabindex="0">Absent</label>
+            </div>
+            <div class="col-12 col-md-4">
+              <input class="btn-check" type="radio" name="attStatus" id="statusLeave" value="leave" autocomplete="off">
+              <label class="radio-card w-100" for="statusLeave" tabindex="0">Leave</label>
+            </div>
+            <div class="col-12 col-md-4">
+              <input class="btn-check" type="radio" name="attStatus" id="statusWeekOff" value="weekoff" autocomplete="off">
+              <label class="radio-card w-100" for="statusWeekOff" tabindex="0">Week Off</label>
+            </div>
+            <div class="col-12 col-md-4">
+              <input class="btn-check" type="radio" name="attStatus" id="statusHoliday" value="holiday" autocomplete="off">
+              <label class="radio-card w-100" for="statusHoliday" tabindex="0">Holiday</label>
+            </div>
+          </div>
+
+          <div class="mt-3 time-only" id="timeInputsWrap">
+            <div class="row g-2">
+              <div class="col-12 col-md-6">
+                <label class="filter-label" for="punchIn">Punch In Time</label>
+                <input id="punchIn" type="time" class="form-control focusable" disabled>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="filter-label" for="punchOut">Punch Out Time</label>
+                <input id="punchOut" type="time" class="form-control focusable" disabled>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-3">
+            <label class="filter-label" for="remarks">Remarks</label>
+            <textarea id="remarks" class="form-control focusable" rows="3" placeholder="Enter reason/notes (optional)"></textarea>
+          </div>
+        </section>
+
+        <section class="ba-card p-3 mb-3">
+          <h2 class="h6 mb-3">Preview</h2>
+          <div id="previewBox" class="d-flex flex-wrap gap-2">
+            <span class="preview-pill"><i class="bi bi-people"></i> Select employees to see preview</span>
+          </div>
+        </section>
+
+        <section class="ba-card p-3">
+          <div class="d-flex justify-content-end gap-2">
+            <button id="applyAttendanceBtn" type="button" class="btn btn-primary ba-action-btn focusable" disabled>
+              <i class="bi bi-check2 me-1"></i>Apply Attendance
+            </button>
+          </div>
+        </section>
+      </section>
+
+      <div class="modal fade" id="confirmApplyModal" tabindex="-1" aria-labelledby="confirmApplyModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-md modal-dialog-scrollable modal-fullscreen-sm-down">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h2 class="modal-title h6 mb-0" id="confirmApplyModalLabel">Confirm Apply</h2>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <div class="alert alert-info mb-2">
+                This will apply attendance to selected employees for the selected date(s).
+              </div>
+              <div class="small text-secondary mb-2" id="confirmSummary"></div>
+              <div class="d-flex justify-content-end gap-2 mt-3">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="confirmApplyBtn">Confirm</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal fade" id="applyDoneModal" tabindex="-1" aria-labelledby="applyDoneModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-sm modal-dialog-centered modal-fullscreen-sm-down">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h2 class="modal-title h6 mb-0" id="applyDoneModalLabel">Done</h2>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <div class="text-secondary" id="applyDoneText">Attendance applied successfully.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="footer py-3 px-4"><small class="text-secondary">&copy; 2026 AHRM Suite. All rights reserved.</small></footer>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/master-nav.js"></script>
+  <script src="assets/js/master-layout.js"></script>
+  <script>
+    (function () {
+      var companySelect = document.getElementById("companySelect");
+      var branchSelect = document.getElementById("branchSelect");
+      var deptSelect = document.getElementById("deptSelect");
+
+      var employeeDropdownBtn = document.getElementById("employeeDropdownBtn");
+      var employeeDropdownMenu = document.getElementById("employeeDropdownMenu");
+      var employeeSelectAll = document.getElementById("employeeSelectAll");
+      var employeeSearch = document.getElementById("employeeSearch");
+      var employeeList = document.getElementById("employeeList");
+      var employeeListHint = document.getElementById("employeeListHint");
+      var employeeBadge = document.getElementById("employeeSelectedCountBadge");
+      var selectedCountPill = document.getElementById("selectedCountPill");
+
+      var modeSingle = document.getElementById("modeSingle");
+      var modeRange = document.getElementById("modeRange");
+      var singleDate = document.getElementById("singleDate");
+      var rangeDateWrap = document.getElementById("rangeDateWrap");
+      var singleDateWrap = document.getElementById("singleDateWrap");
+      var fromDate = document.getElementById("fromDate");
+      var toDate = document.getElementById("toDate");
+
+      var punchIn = document.getElementById("punchIn");
+      var punchOut = document.getElementById("punchOut");
+      var timeInputsWrap = document.getElementById("timeInputsWrap");
+      var remarks = document.getElementById("remarks");
+
+      var applyAttendanceBtn = document.getElementById("applyAttendanceBtn");
+      var previewBox = document.getElementById("previewBox");
+
+      var confirmModalEl = document.getElementById("confirmApplyModal");
+      var confirmModal = new bootstrap.Modal(confirmModalEl);
+      var applyDoneModalEl = document.getElementById("applyDoneModal");
+      var applyDoneModal = new bootstrap.Modal(applyDoneModalEl);
+      var confirmSummary = document.getElementById("confirmSummary");
+      var confirmApplyBtn = document.getElementById("confirmApplyBtn");
+      var applyDoneText = document.getElementById("applyDoneText");
+
+      var employees = [
+        { code: "EMP001", name: "Arjun Patel", company: "ahrm-tech", branch: "head", dept: "hr" },
+        { code: "EMP014", name: "Samina Ali", company: "ahrm-services", branch: "pune", dept: "payroll" },
+        { code: "EMP026", name: "Rohan Singh", company: "ahrm-tech", branch: "mumbai", dept: "eng" },
+        { code: "EMP033", name: "Fatima Khan", company: "ahrm-services", branch: "head", dept: "admin" }
+      ];
+
+      var selectedCodes = new Set();
+      var filteredEmployees = [];
+
+      var dateMode = "single";
+      var selectedStatus = "";
+
+      var attStatusRadios = Array.prototype.slice.call(document.querySelectorAll("input[name='attStatus']"));
+
+      function isoToday() {
+        return new Date().toISOString().split("T")[0];
+      }
+
+      singleDate.value = isoToday();
+      fromDate.value = isoToday();
+      toDate.value = isoToday();
+
+      function getSelectedEmployees() {
+        var list = [];
+        selectedCodes.forEach(function (code) { list.push(code); });
+        return list;
+      }
+
+      function updateSelectedCountUI() {
+        var count = selectedCodes.size;
+        employeeBadge.textContent = String(count);
+        selectedCountPill.innerHTML = '<i class="bi bi-check2-circle me-1"></i>' + count + ' selected';
+      }
+
+      function filterEmployees() {
+        var c = companySelect.value;
+        var b = branchSelect.value;
+        var d = deptSelect.value;
+        filteredEmployees = employees.filter(function (e) {
+          var okC = !c || e.company === c;
+          var okB = !b || e.branch === b;
+          var okD = !d || e.dept === d;
+          return okC && okB && okD;
+        });
+      }
+
+      function renderEmployeeList() {
+        employeeList.innerHTML = "";
+        filterEmployees();
+
+        if (!filteredEmployees.length) {
+          employeeListHint.textContent = "No employees found for selected filters.";
+          employeeSelectAll.checked = false;
+          return;
+        }
+
+        employeeListHint.textContent = "Use TAB to move, SPACE to select.";
+
+        var frag = document.createDocumentFragment();
+        filteredEmployees.forEach(function (e) {
+          var id = "empOpt_" + e.code;
+          var wrapper = document.createElement("div");
+          wrapper.className = "form-check emp-option";
+          wrapper.innerHTML =
+            '<input class="form-check-input focusable employee-option-checkbox" type="checkbox" id="' + id + '" value="' + e.code + '" ' + (selectedCodes.has(e.code) ? "checked" : "") + '>' +
+            '<label class="form-check-label" for="' + id + '">' + e.name + ' <span class="text-secondary">(' + e.code + ')</span></label>';
+          frag.appendChild(wrapper);
+        });
+        employeeList.appendChild(frag);
+
+        // set select-all state for currently visible employees
+        var visible = filteredEmployees.map(function (e) { return e.code; });
+        var allSelected = visible.length && visible.every(function (code) { return selectedCodes.has(code); });
+        employeeSelectAll.checked = allSelected;
+      }
+
+      function toggleEmployeeMenu(open) {
+        employeeDropdownMenu.classList.toggle("open", open);
+        employeeDropdownMenu.style.display = open ? "block" : "none";
+        employeeDropdownBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        if (open) {
+          setTimeout(function () { employeeSearch.focus(); }, 0);
+        }
+      }
+
+      function closeEmployeeMenu() { toggleEmployeeMenu(false); }
+
+      function openEmployeeMenu() { toggleEmployeeMenu(true); }
+
+      employeeDropdownBtn.addEventListener("click", function () {
+        var isOpen = employeeDropdownMenu.style.display === "block";
+        if (isOpen) closeEmployeeMenu();
+        else openEmployeeMenu();
+      });
+
+      employeeDropdownBtn.addEventListener("keydown", function (event) {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openEmployeeMenu();
+        }
+        if (event.key === "Escape") closeEmployeeMenu();
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && employeeDropdownMenu.style.display === "block") {
+          event.preventDefault();
+          closeEmployeeMenu();
+        }
+      });
+
+      document.addEventListener("click", function (event) {
+        if (!employeeDropdownMenu.contains(event.target) && event.target !== employeeDropdownBtn) {
+          closeEmployeeMenu();
+        }
+      });
+
+      function applySelectionFromCheckboxes() {
+        var visibleCheckboxes = Array.prototype.slice.call(employeeList.querySelectorAll(".employee-option-checkbox"));
+        var selectedVisible = visibleCheckboxes.filter(function (cb) { return cb.checked; }).map(function (cb) { return cb.value; });
+        // no-op; selectedCodes is already updated, just for future
+        return selectedVisible;
+      }
+
+      employeeSelectAll.addEventListener("change", function () {
+        var check = employeeSelectAll.checked;
+        var visibleCheckboxes = Array.prototype.slice.call(employeeList.querySelectorAll(".employee-option-checkbox"));
+        visibleCheckboxes.forEach(function (cb) {
+          cb.checked = check;
+          if (check) selectedCodes.add(cb.value);
+          else selectedCodes.delete(cb.value);
+        });
+        updateSelectedCountUI();
+        updatePreview();
+        validateApply();
+      });
+
+      function bindEmployeeListEvents() {
+        employeeList.addEventListener("change", function (event) {
+          var t = event.target;
+          if (!t || !t.classList.contains("employee-option-checkbox")) return;
+          if (t.checked) selectedCodes.add(t.value);
+          else selectedCodes.delete(t.value);
+
+          // update select-all state
+          var visibleCheckboxes = Array.prototype.slice.call(employeeList.querySelectorAll(".employee-option-checkbox"));
+          var allSelected = visibleCheckboxes.length && visibleCheckboxes.every(function (cb) { return cb.checked; });
+          employeeSelectAll.checked = allSelected;
+
+          updateSelectedCountUI();
+          updatePreview();
+          validateApply();
+        });
+
+        employeeList.addEventListener("keydown", function (event) {
+          var t = event.target;
+          if (!t || !t.classList.contains("employee-option-checkbox")) return;
+          if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+          event.preventDefault();
+          var cbs = Array.prototype.slice.call(employeeList.querySelectorAll(".employee-option-checkbox"));
+          var idx = cbs.indexOf(t);
+          if (idx < 0) return;
+          var nextIdx = event.key === "ArrowDown" ? idx + 1 : idx - 1;
+          if (nextIdx < 0 || nextIdx >= cbs.length) return;
+          cbs[nextIdx].focus();
+        });
+      }
+
+      employeeSearch.addEventListener("input", function () {
+        var q = employeeSearch.value.trim().toLowerCase();
+        var wrappers = Array.prototype.slice.call(employeeList.querySelectorAll(".form-check.emp-option"));
+        wrappers.forEach(function (w) {
+          var text = w.textContent.toLowerCase();
+          w.style.display = text.indexOf(q) > -1 ? "" : "none";
+        });
+      });
+
+      attStatusRadios.forEach(function (r) {
+        r.addEventListener("change", function () {
+          selectedStatus = r.value;
+          updateTimeVisibility();
+          validateApply();
+          updatePreview();
+        });
+      });
+
+      function updateTimeVisibility() {
+        var isPresent = selectedStatus === "present";
+        if (isPresent) {
+          timeInputsWrap.classList.add("show");
+          punchIn.disabled = false;
+          punchOut.disabled = false;
+        } else {
+          timeInputsWrap.classList.remove("show");
+          punchIn.disabled = true;
+          punchOut.disabled = true;
+        }
+      }
+
+      function parseDateRange() {
+        var from = fromDate.value;
+        var to = toDate.value;
+        if (!from || !to) return null;
+        return { from: from, to: to };
+      }
+
+      function validateApply() {
+        var empOk = selectedCodes.size > 0;
+        var statusOk = !!selectedStatus;
+
+        var dateOk = false;
+        if (modeSingle.checked) {
+          dateOk = !!singleDate.value;
+        } else {
+          var range = parseDateRange();
+          dateOk = !!range;
+        }
+
+        var timeOk = true;
+        if (selectedStatus === "present") {
+          timeOk = !!punchIn.value && !!punchOut.value;
+        }
+
+        applyAttendanceBtn.disabled = !(empOk && statusOk && dateOk && timeOk);
+        return !applyAttendanceBtn.disabled;
+      }
+
+      function updatePreview() {
+        var empNames = [];
+        selectedCodes.forEach(function (code) {
+          var e = employees.find(function (x) { return x.code === code; });
+          if (e) empNames.push(e.name);
+        });
+
+        var statusLabel = "";
+        if (selectedStatus === "present") statusLabel = "Present";
+        else if (selectedStatus === "absent") statusLabel = "Absent";
+        else if (selectedStatus === "leave") statusLabel = "Leave";
+        else if (selectedStatus === "weekoff") statusLabel = "Week Off";
+        else if (selectedStatus === "holiday") statusLabel = "Holiday";
+
+        var dateText = "";
+        if (modeSingle.checked) dateText = singleDate.value ? ("On " + singleDate.value) : "";
+        else dateText = (fromDate.value && toDate.value) ? ("From " + fromDate.value + " to " + toDate.value) : "";
+
+        if (!empNames.length) {
+          previewBox.innerHTML = '<span class="preview-pill"><i class="bi bi-people"></i> Select employees to see preview</span>';
+          return;
+        }
+
+        var top = empNames.slice(0, 4).join(", ");
+        var more = empNames.length > 4 ? (" +" + (empNames.length - 4) + " more") : "";
+        previewBox.innerHTML =
+          '<span class="preview-pill"><i class="bi bi-people"></i> ' + empNames.length + ' employees</span>' +
+          '<span class="preview-pill"><i class="bi bi-calendar3"></i> ' + (dateText || "Select date") + '</span>' +
+          '<span class="preview-pill"><i class="bi bi-activity"></i> ' + (statusLabel || "Select status") + '</span>' +
+          '<span class="preview-pill"><i class="bi bi-person-badge"></i> ' + top + more + '</span>';
+      }
+
+      modeSingle.addEventListener("change", function () {
+        singleDateWrap.classList.add("show");
+        rangeDateWrap.classList.remove("show");
+        validateApply();
+      });
+
+      modeRange.addEventListener("change", function () {
+        rangeDateWrap.classList.add("show");
+        singleDateWrap.classList.remove("show");
+        validateApply();
+      });
+
+      [singleDate, fromDate, toDate].forEach(function (el) {
+        if (el) el.addEventListener("change", function () { validateApply(); updatePreview(); });
+      });
+
+      [punchIn, punchOut].forEach(function (el) {
+        el.addEventListener("change", function () { validateApply(); });
+      });
+
+      // Apply confirmation
+      applyAttendanceBtn.addEventListener("click", function () {
+        if (!validateApply()) return;
+
+        var empCount = selectedCodes.size;
+        var statusLabel = selectedStatus === "present" ? "Present" :
+          selectedStatus === "absent" ? "Absent" :
+          selectedStatus === "leave" ? "Leave" :
+          selectedStatus === "weekoff" ? "Week Off" : "Holiday";
+
+        var dateText = "";
+        if (modeSingle.checked) dateText = singleDate.value;
+        else dateText = fromDate.value + " - " + toDate.value;
+
+        confirmSummary.textContent = empCount + " employees, " + statusLabel + ", Date(s): " + dateText + ".";
+        confirmModal.show();
+      });
+
+      confirmApplyBtn.addEventListener("click", function () {
+        confirmModal.hide();
+        applyDoneText.textContent = "Attendance applied for " + selectedCodes.size + " employees successfully.";
+        applyDoneModal.show();
+      });
+
+      // Init
+      updateSelectedCountUI();
+      updatePreview();
+      validateApply();
+      bindEmployeeListEvents();
+      renderEmployeeList();
+
+      [companySelect, branchSelect, deptSelect].forEach(function (sel) {
+        sel.addEventListener("change", function () {
+          renderEmployeeList();
+          updateSelectedCountUI();
+          validateApply();
+          updatePreview();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
